@@ -162,8 +162,7 @@ For Colab, optionally create a temporary sharing link:
 python -m demo.app --share
 ~~~
 
-The default public application contains two fictional
-scientific examples with three evidence conditions each.
+The default public application contains six fictional scientific questions with three evidence conditions each, for a grand total of eighteen demo cases.
 
 QASPER and SciFact labels identify task formats only.
 
