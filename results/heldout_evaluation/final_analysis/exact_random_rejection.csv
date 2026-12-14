@@ -1,0 +1,3 @@
+subset,standard_answers,v4_answers,matched_coverage,standard_appropriate_answers,standard_inappropriate_answers,v4_appropriate_answers,v4_inappropriate_answers,random_mean_inappropriate_answers,total_possible_selections,exact_probability_equal_or_better,random_trials,random_seed
+Primary,32,21,0.23333333333333334,15,17,12,9,11.183,129024480,0.10786864632200029,10000,42
+Sensitivity,22,15,0.25,10,12,9,6,8.1942,170544,0.058823529411764705,10000,42

@@ -1,0 +1,18 @@
+{
+    "timestamp_utc": "2026-12-14T00:04:33.727006+00:00",
+    "command": "python -m experiments.analyze_matched_coverage",
+    "execution_time_seconds": 1.4545069520008838,
+    "subsets_analyzed": 2,
+    "saved_monte_carlo_trials_analyzed": 20000,
+    "matched_original_metrics": 20,
+    "total_original_metrics_checked": 20,
+    "reproduction_rate_percent": 100.0,
+    "semantic_annotation_coverage_verified": true,
+    "empirical_mean_recalculated": true,
+    "theoretical_expectation_calculated": true,
+    "monte_carlo_trials_regenerated": false,
+    "new_semantic_judgments_generated": false,
+    "original_results_modified": false,
+    "gpu_inference_performed": false,
+    "methodological_correction": "The original random-rejection mean is an empirical Monte Carlo mean. The theoretical expectation is reported separately."
+}

@@ -1,0 +1,58 @@
+{
+    "timestamp_utc": "2026-12-13T23:31:44.162645+00:00",
+    "execution_mode": "independent_python_process",
+    "command": "python -m tests.smoke_test_app",
+    "return_code": 0,
+    "execution_time_seconds": 16.515869470000325,
+    "passed": true,
+    "test_categories": {
+        "passed": 8,
+        "total": 8,
+        "pass_rate_percent": 100.0
+    },
+    "validated_heldout_questions": 30,
+    "rendered_evidence_cases": 90,
+    "gradio_interface_components": 31,
+    "registered_interface_events": 3,
+    "verified_command_line_options": [
+        "--host",
+        "--port",
+        "--share"
+    ],
+    "benchmark_integrity_verified": true,
+    "adapter_integrity_verified": true,
+    "simulated_inference_failure_handled": true,
+    "python_version": "3.13.18",
+    "operating_system": "Linux",
+    "installed_package_versions": {
+        "torch": "2.14.1+cpu",
+        "transformers": "5.24.1",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "sentence-transformers": "5.7.0",
+        "gradio": "6.33.0",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "scikit-learn": "1.6.1",
+        "matplotlib": "3.10.0",
+        "seaborn": "0.13.2",
+        "datasets": "5.0.1",
+        "safetensors": "0.8.0",
+        "huggingface-hub": "1.33.0"
+    },
+    "packages_not_installed": [
+        "bitsandbytes"
+    ],
+    "models_initialized": false,
+    "gpu_inference_performed": false,
+    "web_server_launched": false,
+    "limitations": [
+        "Inference failure handling was tested using a mock.",
+        "No actual language model inference was performed.",
+        "The Gradio interface was constructed but not served.",
+        "Browser interaction was not tested.",
+        "The test used the existing CPU environment.",
+        "A clean installation was not tested.",
+        "Recorded package versions describe the CPU environment."
+    ]
+}

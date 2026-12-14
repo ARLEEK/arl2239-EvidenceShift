@@ -1,0 +1,68 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Notebook-generated files
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+credentials.json
+secrets.json
+token.json
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Original downloaded datasets
+data/scifact/
+data/qasper/
+*.tar.gz
+*.tgz
+
+# Local model caches
+.cache/
+huggingface_cache/
+
+# Unnecessary serialized training state
+checkpoints/final_adapter/training_args.bin
+optimizer.pt
+scheduler.pt
+rng_state.pth
+
+# Intermediate training checkpoints
+checkpoints/**/checkpoint-*/
+
+# Regenerated experimental outputs
+results/reproduced_analysis/
+results/reproduced_matched_coverage/
+results/reproduced_evaluation/
+results/live_demo/
+
+# Temporary files
+*.tmp
+*.swp
+
+# Local diagnostic reports
+results/software_testing/repository_security_audit.json
+results/software_testing/publication_hygiene_report.json

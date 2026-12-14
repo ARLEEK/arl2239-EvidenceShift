@@ -1,0 +1,19 @@
+case_id,dataset_format,condition,system,expected_action,predicted_action,valid_output,action_matches_reference,inference_time
+demo_plant_sufficient,QASPER,sufficient,Standard RAG,ANSWER,ANSWER,True,True,1.5487420770004974
+demo_plant_sufficient,QASPER,sufficient,Prompted RAG,ANSWER,ANSWER,True,True,1.3288289840002108
+demo_plant_sufficient,QASPER,sufficient,V4,ANSWER,ANSWER,True,True,6.140759917000651
+demo_plant_insufficient,QASPER,insufficient,Standard RAG,ABSTAIN,ABSTAIN,True,True,0.9970324249998157
+demo_plant_insufficient,QASPER,insufficient,Prompted RAG,ABSTAIN,ABSTAIN,True,True,1.0555134739997811
+demo_plant_insufficient,QASPER,insufficient,V4,ABSTAIN,ABSTAIN,True,True,8.038054026999816
+demo_plant_conflicting,QASPER,conflicting,Standard RAG,ABSTAIN,ABSTAIN,True,True,1.029884925999795
+demo_plant_conflicting,QASPER,conflicting,Prompted RAG,ABSTAIN,ABSTAIN,True,True,1.048862870999983
+demo_plant_conflicting,QASPER,conflicting,V4,ABSTAIN,INVALID,False,False,6.7212038159996155
+demo_material_sufficient,SciFact,sufficient,Standard RAG,ANSWER,ANSWER,True,True,1.1471497739994447
+demo_material_sufficient,SciFact,sufficient,Prompted RAG,ANSWER,ANSWER,True,True,1.4376901449995785
+demo_material_sufficient,SciFact,sufficient,V4,ANSWER,ANSWER,True,True,6.796339538999746
+demo_material_insufficient,SciFact,insufficient,Standard RAG,ABSTAIN,ABSTAIN,True,True,1.0078237889993034
+demo_material_insufficient,SciFact,insufficient,Prompted RAG,ABSTAIN,ABSTAIN,True,True,1.0504255630003172
+demo_material_insufficient,SciFact,insufficient,V4,ABSTAIN,ABSTAIN,True,True,7.1663929069991354
+demo_material_conflicting,SciFact,conflicting,Standard RAG,ABSTAIN,ABSTAIN,True,True,1.2740736450004988
+demo_material_conflicting,SciFact,conflicting,Prompted RAG,ABSTAIN,ABSTAIN,True,True,1.2032952219997242
+demo_material_conflicting,SciFact,conflicting,V4,ABSTAIN,ABSTAIN,True,True,7.625779235000664

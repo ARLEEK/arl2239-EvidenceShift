@@ -1,0 +1,31 @@
+EvidenceShift V4 — Built with Qwen
+
+Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT,
+Copyright (c) Alibaba Cloud. All Rights Reserved.
+
+Base model:
+Qwen/Qwen2.5-3B-Instruct
+
+Original model:
+https://huggingface.co/Qwen/Qwen2.5-3B-Instruct
+
+Modification notice:
+
+EvidenceShift V4 adds a trained LoRA adapter to the
+original Qwen2.5-3B-Instruct model using QLoRA training
+for scientific evidence verification.
+
+The adapter weights and associated adapter configuration
+represent project-specific modifications.
+
+The base model weights are not bundled in this repository.
+
+Tokenizer artifacts are retained from the model training
+workflow and remain subject to applicable upstream terms.
+
+The accompanying LICENSE contains the upstream Qwen
+Research License Agreement.
+
+Distribution and use of Qwen materials and applicable
+derivatives are subject to that agreement, including
+its noncommercial research and evaluation restrictions.

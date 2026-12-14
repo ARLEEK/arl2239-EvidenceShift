@@ -1,0 +1,49 @@
+{
+    "timestamp_utc": "2026-12-14T00:08:33.533367+00:00",
+    "python_version": "3.13.18",
+    "operating_system": "Linux",
+    "machine_architecture": "x86_64",
+    "execution_environment": "Google Colab CPU",
+    "cuda_available": false,
+    "pytorch_version": "2.14.1+cpu",
+    "installed_package_versions": {
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "scipy": "1.16.3",
+        "scikit-learn": "1.6.1",
+        "matplotlib": "3.10.0",
+        "seaborn": "0.13.2",
+        "torch": "2.14.1+cpu",
+        "transformers": "5.24.1",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "safetensors": "0.8.0",
+        "huggingface-hub": "1.33.0",
+        "sentence-transformers": "5.7.0",
+        "gradio": "6.33.0",
+        "datasets": "5.0.1",
+        "ipykernel": "6.17.1"
+    },
+    "missing_packages": [
+        "bitsandbytes",
+        "jupyter"
+    ],
+    "verified_execution": {
+        "independent_unit_tests": true,
+        "application_cpu_smoke_test": true,
+        "evaluation_dry_runs": true,
+        "numerical_reproduction": true,
+        "statistical_reproduction": true,
+        "clean_environment_installation": false,
+        "live_gpu_inference": false
+    },
+    "limitations": [
+        "Package versions describe the CPU preparation environment.",
+        "GPU dependency compatibility has not yet been verified.",
+        "A clean installation has not yet been tested.",
+        "These versions are not necessarily identical to the original training environment."
+    ],
+    "pip_check_return_code": 1,
+    "pip_check_passed": false,
+    "pip_check_output": "ipython 7.34.0 requires jedi, which is not installed.\n"
+}

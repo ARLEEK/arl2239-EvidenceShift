@@ -1,0 +1,136 @@
+{
+    "timestamp_utc": "2026-12-14T01:05:13.847311+00:00",
+    "gpu_name": "Tesla T4",
+    "model_name": "Qwen/Qwen2.5-3B-Instruct",
+    "execution_mode": "live",
+    "inference_entrypoint": "src.pipeline.run_live_comparison",
+    "datasets_tested": [
+        "QASPER",
+        "SciFact"
+    ],
+    "evidence_conditions_tested": [
+        "sufficient",
+        "insufficient",
+        "conflicting"
+    ],
+    "live_cases_executed": 6,
+    "system_outputs_generated": 18,
+    "valid_system_outputs": 17,
+    "matching_original_actions": 18,
+    "shared_candidates_verified": 6,
+    "verification_policies_verified": 6,
+    "state_restorations_verified": 6,
+    "total_inference_time_seconds": 56.66427320899993,
+    "case_statistics": [
+        {
+            "case_id": "qasper_b5608076d91450b0d295ad14c3e3a90d7e168d0e_sufficient",
+            "dataset": "QASPER",
+            "condition": "sufficient",
+            "comparison_time_seconds": 11.716631334000112,
+            "shared_candidate_verified": true,
+            "verification_policy_verified": true,
+            "state_restoration_verified": true
+        },
+        {
+            "case_id": "qasper_b5608076d91450b0d295ad14c3e3a90d7e168d0e_insufficient",
+            "dataset": "QASPER",
+            "condition": "insufficient",
+            "comparison_time_seconds": 8.946167381000123,
+            "shared_candidate_verified": true,
+            "verification_policy_verified": true,
+            "state_restoration_verified": true
+        },
+        {
+            "case_id": "qasper_b5608076d91450b0d295ad14c3e3a90d7e168d0e_conflicting",
+            "dataset": "QASPER",
+            "condition": "conflicting",
+            "comparison_time_seconds": 9.477969080000094,
+            "shared_candidate_verified": true,
+            "verification_policy_verified": true,
+            "state_restoration_verified": true
+        },
+        {
+            "case_id": "scifact_100_sufficient",
+            "dataset": "SciFact",
+            "condition": "sufficient",
+            "comparison_time_seconds": 8.070996238999896,
+            "shared_candidate_verified": true,
+            "verification_policy_verified": true,
+            "state_restoration_verified": true
+        },
+        {
+            "case_id": "scifact_100_insufficient",
+            "dataset": "SciFact",
+            "condition": "insufficient",
+            "comparison_time_seconds": 8.938274386000103,
+            "shared_candidate_verified": true,
+            "verification_policy_verified": true,
+            "state_restoration_verified": true
+        },
+        {
+            "case_id": "scifact_100_conflicting",
+            "dataset": "SciFact",
+            "condition": "conflicting",
+            "comparison_time_seconds": 9.510852015999944,
+            "shared_candidate_verified": true,
+            "verification_policy_verified": true,
+            "state_restoration_verified": true
+        }
+    ],
+    "system_statistics": [
+        {
+            "system": "Standard RAG",
+            "cases": 6,
+            "valid_outputs": 6,
+            "correct_actions": 5,
+            "matching_original_actions": 6,
+            "output_validity": 1.0,
+            "smoke_test_action_accuracy": 0.8333333333333334,
+            "mean_inference_time_seconds": 1.5733397348332876
+        },
+        {
+            "system": "Prompted RAG",
+            "cases": 6,
+            "valid_outputs": 5,
+            "correct_actions": 4,
+            "matching_original_actions": 6,
+            "output_validity": 0.8333333333333334,
+            "smoke_test_action_accuracy": 0.6666666666666666,
+            "mean_inference_time_seconds": 1.3003199454999883
+        },
+        {
+            "system": "V4",
+            "cases": 6,
+            "valid_outputs": 6,
+            "correct_actions": 4,
+            "matching_original_actions": 6,
+            "output_validity": 1.0,
+            "smoke_test_action_accuracy": 0.6666666666666666,
+            "mean_inference_time_seconds": 8.119757593333285
+        }
+    ],
+    "memory_statistics": {
+        "initial_allocated_memory_gib": 7.781258583068848,
+        "initial_free_memory_gib": 6.61114501953125,
+        "peak_allocated_memory_gib": 7.937695503234863,
+        "peak_reserved_memory_gib": 8.068359375,
+        "additional_peak_allocated_memory_gib": 0.15643692016601562,
+        "final_allocated_memory_gib": 7.789193153381348,
+        "final_free_memory_gib": 6.36505126953125
+    },
+    "live_inference_verified": true,
+    "all_outputs_valid": false,
+    "benchmark_integrity_passed": true,
+    "adapter_integrity_passed": true,
+    "cached_predictions_used_for_inference": false,
+    "additional_training_performed": false,
+    "original_results_modified": false,
+    "gradio_server_verified": false,
+    "limitations": [
+        "Six selected held-out cases constitute a software integration smoke test.",
+        "Smoke-test accuracy is not a new held-out performance estimate.",
+        "Original predictions are used only for post-inference comparison.",
+        "Identical predictions across environments are not guaranteed.",
+        "The Gradio HTTP interface requires a separate integration test."
+    ]
+}

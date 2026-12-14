@@ -1,0 +1,75 @@
+{
+    "timestamp_utc": "2026-12-14T01:00:35.779220+00:00",
+    "gpu_name": "Tesla T4",
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "model_name": "Qwen/Qwen2.5-3B-Instruct",
+    "initialization_entrypoint": "demo.app.initialize_application",
+    "application_initialization_time_seconds": 96.65275098100005,
+    "generator_parameter_statistics": {
+        "stored_parameter_elements": 3085938688,
+        "trainable_parameter_elements": 3085938688,
+        "parameter_device_counts": {
+            "cuda:0": 3085938688
+        },
+        "parameter_dtype_counts": {
+            "torch.float16": 3085938688
+        },
+        "training_mode": false
+    },
+    "verifier_parameter_statistics": {
+        "stored_parameter_elements": 1702359040,
+        "trainable_parameter_elements": 0,
+        "parameter_device_counts": {
+            "cuda:0": 1702359040
+        },
+        "parameter_dtype_counts": {
+            "torch.float16": 311406592,
+            "torch.uint8": 1387266048,
+            "torch.float32": 3686400
+        },
+        "training_mode": false
+    },
+    "generator_quantized_layers": 0,
+    "verifier_quantized_layers": 252,
+    "verifier_quantization_types": [
+        "nf4"
+    ],
+    "active_adapter": "default",
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_parameter_elements": 3686400,
+    "lora_parameter_tensors": 288,
+    "heldout_question_groups": 30,
+    "heldout_cases": 90,
+    "memory_statistics": {
+        "total_gpu_memory_gib": 14.56317138671875,
+        "initial_free_memory_gib": 14.44512939453125,
+        "final_allocated_memory_gib": 7.781258583068848,
+        "final_reserved_memory_gib": 7.84765625,
+        "peak_allocated_memory_gib": 7.807586669921875,
+        "peak_reserved_memory_gib": 7.84765625,
+        "gpu_memory_consumed_gib": 7.84765625,
+        "final_free_memory_gib": 6.59747314453125,
+        "allocated_memory_percentage": 53.43107195844142
+    },
+    "generator_loaded": true,
+    "verifier_loaded": true,
+    "adapter_configuration_verified": true,
+    "verifier_parameters_frozen": true,
+    "nf4_quantization_verified": true,
+    "shared_pipeline_bindings_verified": true,
+    "frozen_verifier_prompt_verified": true,
+    "benchmark_integrity_passed": true,
+    "adapter_integrity_passed": true,
+    "embedding_model_loaded": false,
+    "additional_training_performed": false,
+    "live_inference_verified": false,
+    "gradio_server_verified": false,
+    "limitations": [
+        "Model initialization is not a complete end-to-end inference test.",
+        "Quantized stored parameter elements are not directly comparable to the original uncompressed model parameter count.",
+        "Initialization time may include model downloads and cache access.",
+        "Memory measurements precede generation and do not include peak inference memory."
+    ]
+}

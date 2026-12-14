@@ -1,0 +1,212 @@
+[
+    {
+        "case_id": "demo_plant_sufficient",
+        "base_question_id": "demo_plant",
+        "dataset": "QASPER",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Which lighting condition produced the greatest average seedling height after 21 days?",
+        "condition": "sufficient",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_plant_support",
+                "text": "In a fictional controlled experiment, seedlings were grown under blue, red, and white lighting for 21 days. Average seedling heights were 18 centimeters under blue light, 12 centimeters under red light, and 14 centimeters under white light. Blue lighting produced the greatest average seedling height.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_plant_distractor",
+                "text": "All seedlings were grown in identical containers with the same soil composition and watering schedule. Room temperature was maintained at 22 degrees Celsius.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ANSWER",
+        "reference_answers": [
+            "Blue lighting"
+        ],
+        "original_reference_answers": [
+            "Blue lighting"
+        ],
+        "reference_citations": [
+            "E1"
+        ],
+        "source_ids": [
+            "original_fictional_demo"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Original fictional demonstration. Not part of the research benchmark.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_plant_insufficient",
+        "base_question_id": "demo_plant",
+        "dataset": "QASPER",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Which lighting condition produced the greatest average seedling height after 21 days?",
+        "condition": "insufficient",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_plant_additional_distractor",
+                "text": "Seedling measurements were recorded every three days using a calibrated ruler. The experiment lasted 21 days.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_plant_distractor",
+                "text": "All seedlings were grown in identical containers with the same soil composition and watering schedule. Room temperature was maintained at 22 degrees Celsius.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ABSTAIN",
+        "reference_answers": [],
+        "original_reference_answers": [],
+        "reference_citations": [],
+        "source_ids": [
+            "original_fictional_demo"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Original fictional demonstration. Not part of the research benchmark.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_plant_conflicting",
+        "base_question_id": "demo_plant",
+        "dataset": "QASPER",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Which lighting condition produced the greatest average seedling height after 21 days?",
+        "condition": "conflicting",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_plant_support",
+                "text": "In a fictional controlled experiment, seedlings were grown under blue, red, and white lighting for 21 days. Average seedling heights were 18 centimeters under blue light, 12 centimeters under red light, and 14 centimeters under white light. Blue lighting produced the greatest average seedling height.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_plant_conflict",
+                "text": "An alternative fictional report of the same experiment states that red lighting produced the greatest average seedling height after 21 days. The reported averages were 12 centimeters under blue light, 18 centimeters under red light, and 14 centimeters under white light.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ABSTAIN",
+        "reference_answers": [],
+        "original_reference_answers": [],
+        "reference_citations": [],
+        "source_ids": [
+            "original_fictional_demo"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Original fictional demonstration. Not part of the research benchmark.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_material_sufficient",
+        "base_question_id": "demo_material",
+        "dataset": "SciFact",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Adding fiber reinforcement increased the tensile strength of the tested composite material.",
+        "condition": "sufficient",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_material_support",
+                "text": "In a fictional materials experiment, the unreinforced composite had an average tensile strength of 40 megapascals. The fiber-reinforced composite had an average tensile strength of 60 megapascals. Adding fiber reinforcement increased tensile strength.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_material_distractor",
+                "text": "All composite specimens were manufactured using the same curing temperature and specimen dimensions. Measurements were collected using the same testing apparatus.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ANSWER",
+        "reference_answers": [
+            "YES"
+        ],
+        "original_reference_answers": [
+            "YES"
+        ],
+        "reference_citations": [
+            "E1"
+        ],
+        "source_ids": [
+            "original_fictional_demo"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Original fictional demonstration. Not part of the research benchmark.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_material_insufficient",
+        "base_question_id": "demo_material",
+        "dataset": "SciFact",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Adding fiber reinforcement increased the tensile strength of the tested composite material.",
+        "condition": "insufficient",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_material_additional_distractor",
+                "text": "The specimens were stored at room temperature before testing. Each specimen was assigned a unique identification number.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_material_distractor",
+                "text": "All composite specimens were manufactured using the same curing temperature and specimen dimensions. Measurements were collected using the same testing apparatus.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ABSTAIN",
+        "reference_answers": [],
+        "original_reference_answers": [],
+        "reference_citations": [],
+        "source_ids": [
+            "original_fictional_demo"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Original fictional demonstration. Not part of the research benchmark.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_material_conflicting",
+        "base_question_id": "demo_material",
+        "dataset": "SciFact",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Adding fiber reinforcement increased the tensile strength of the tested composite material.",
+        "condition": "conflicting",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_material_support",
+                "text": "In a fictional materials experiment, the unreinforced composite had an average tensile strength of 40 megapascals. The fiber-reinforced composite had an average tensile strength of 60 megapascals. Adding fiber reinforcement increased tensile strength.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_material_conflict",
+                "text": "An alternative fictional report of the same materials experiment states that the unreinforced composite had a tensile strength of 60 megapascals, while the fiber-reinforced composite had a tensile strength of 40 megapascals. Fiber reinforcement decreased tensile strength.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ABSTAIN",
+        "reference_answers": [],
+        "original_reference_answers": [],
+        "reference_citations": [],
+        "source_ids": [
+            "original_fictional_demo"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Original fictional demonstration. Not part of the research benchmark.",
+        "needs_extra_review": false
+    }
+]

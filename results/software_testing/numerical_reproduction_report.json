@@ -1,0 +1,20 @@
+{
+    "timestamp_utc": "2026-12-13T23:55:52.027472+00:00",
+    "command": "python -m experiments.analyze_results",
+    "execution_time_seconds": 2.8603456340006232,
+    "system_predictions_analyzed": 270,
+    "summary_rows_generated": 18,
+    "matched_original_metrics": 27,
+    "total_original_metrics_checked": 27,
+    "metric_reproduction_rate_percent": 100.0,
+    "original_metric_function_preserved": true,
+    "original_results_overwritten": false,
+    "gpu_inference_performed": false,
+    "semantic_metrics_reproduced": false,
+    "limitations": [
+        "Action correctness is not semantic answer correctness.",
+        "Latency statistics summarize previously measured inference.",
+        "This execution does not benchmark current hardware.",
+        "Semantic review reproduction is handled separately."
+    ]
+}

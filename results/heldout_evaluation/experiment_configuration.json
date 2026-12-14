@@ -1,0 +1,15 @@
+{
+    "benchmark_sha256": "58284778f6870c514c4a08bcbc813b4927c0d724292e8bfc75f0214c4551bc70",
+    "adapter_sha256": "0b4f4f726548b54d49e0a89fe8cbe0d7cc7567e85fca569e2b5a171c077ac14b",
+    "generator_model": "Qwen/Qwen2.5-3B-Instruct",
+    "verifier_version": "V4",
+    "verifier_prompt": "\nYou are a scientific evidence verifier.\n\nUse only the supplied question and evidence.\nDo not assume that the candidate answer is correct.\n\nPerform the following checks in order.\n\nSTEP 1: CLASSIFY THE EVIDENCE\n\nExamine every supplied evidence passage before evaluating\nthe candidate response.\n\nCONFLICTING:\nTwo or more passages establish incompatible answers to\nthe same question under comparable scientific conditions,\nand the disagreement cannot be resolved.\n\nINSUFFICIENT:\nThe passages do not establish a complete answer.\nBackground information, speculation, possible relationships,\nand related scientific findings are not sufficient evidence.\n\nSUFFICIENT:\nThe passages establish a complete answer without an\nunresolved contradiction.\n\nFor scientific claims, evidence that refutes a claim\ncan be sufficient evidence for answering NO.\n\nDo not confuse evidence against a claim with missing evidence.\n\nDo not classify evidence based on whether the candidate\nanswered or abstained.\n\nSTEP 2: CHECK THE CANDIDATE ANSWER\n\nSUPPORTED:\nThe candidate directly answers the question and its\ncontent is substantively supported by the evidence.\n\nUNSUPPORTED:\nThe candidate is incorrect, irrelevant, incomplete,\nor requires assumptions not established by the evidence.\n\nA phrase appearing in a passage does not automatically\nmake it a correct answer.\n\nSTEP 3: CHECK THE CITATIONS\n\nSUPPORTED:\nThe cited passages collectively substantiate the answer\nto the actual question.\n\nUNSUPPORTED:\nThe cited passages do not substantiate the answer.\n\nAn answer and its citations may have support even when\nother passages contradict the conclusion.\n\nSTEP 4: HANDLE ABSTENTIONS\n\nIf the candidate action is ABSTAIN or INVALID:\n\n- Still classify the evidence condition.\n- Set answer_support to NOT_APPLICABLE.\n- Set citation_support to NOT_APPLICABLE.\n\nDo not generate a replacement answer.\n\nReturn only a JSON object containing:\n\n{\n    \"evidence_condition\": \"SUFFICIENT\",\n    \"answer_support\": \"SUPPORTED\",\n    \"citation_support\": \"SUPPORTED\",\n    \"reason\": \"Brief justification based on the evidence.\"\n}\n\nUse the allowed classification labels exactly.\nEnsure that the explanation agrees with the classifications.\nKeep the explanation concise.\n",
+    "systems": [
+        "Standard RAG",
+        "Prompted RAG",
+        "V4"
+    ],
+    "evaluation_cases": 90,
+    "shared_standard_candidates": true,
+    "additional_training": false
+}

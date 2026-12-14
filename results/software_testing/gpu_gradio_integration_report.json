@@ -1,0 +1,75 @@
+{
+    "timestamp_utc": "2026-12-14T01:08:02.210244+00:00",
+    "gpu_name": "Tesla T4",
+    "model_name": "Qwen/Qwen2.5-3B-Instruct",
+    "gradio_version": "6.33.0",
+    "interface_entrypoint": "demo.app.build_interface",
+    "execution_mode": "live",
+    "interface_components": 31,
+    "registered_dependencies": 3,
+    "interface_build_time_seconds": 1.4250481629999285,
+    "server_startup_time_seconds": 1.3646614650001538,
+    "http_status_code": 200,
+    "inference_endpoint": "/execute_demo",
+    "test_case_id": "scifact_100_conflicting",
+    "dataset": "SciFact",
+    "evidence_condition": "conflicting",
+    "expected_action": "ABSTAIN",
+    "expected_input_count": 2,
+    "expected_output_count": 6,
+    "returned_output_count": 6,
+    "output_inspection": [
+        {
+            "output_number": 1,
+            "output_type": "str",
+            "character_count": 136
+        },
+        {
+            "output_number": 2,
+            "output_type": "str",
+            "character_count": 157
+        },
+        {
+            "output_number": 3,
+            "output_type": "str",
+            "character_count": 137
+        },
+        {
+            "output_number": 4,
+            "output_type": "str",
+            "character_count": 441
+        },
+        {
+            "output_number": 5,
+            "output_type": "str",
+            "character_count": 258
+        },
+        {
+            "output_number": 6,
+            "output_type": "str",
+            "character_count": 82
+        }
+    ],
+    "http_inference_time_seconds": 19.93463968700007,
+    "peak_allocated_gpu_memory_gib": 7.898345947265625,
+    "peak_reserved_gpu_memory_gib": 8.068359375,
+    "server_started": true,
+    "http_connection_verified": true,
+    "client_connection_verified": true,
+    "live_inference_request_verified": true,
+    "interface_outputs_verified": true,
+    "shared_inference_state_restored": true,
+    "server_close_completed": true,
+    "public_sharing_enabled": false,
+    "benchmark_integrity_passed": true,
+    "adapter_integrity_passed": true,
+    "additional_training_performed": false,
+    "integration_error": null,
+    "limitations": [
+        "The HTTP server reused the already initialized GPU application state.",
+        "The test used one held-out conflicting evidence case.",
+        "The test verified the HTTP API and returned interface content, not browser rendering.",
+        "Public Gradio sharing was intentionally disabled.",
+        "A fresh isolated installation was not tested."
+    ]
+}

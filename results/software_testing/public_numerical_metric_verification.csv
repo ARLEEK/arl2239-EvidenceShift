@@ -1,0 +1,28 @@
+system,metric,original_value,reproduced_value,matches
+Standard RAG,cases,90.0,90.0,True
+Standard RAG,correct_actions,57.0,57.0,True
+Standard RAG,action_accuracy,0.6333333333333333,0.6333333333333333,True
+Standard RAG,condition_accuracy,,,True
+Standard RAG,answer_coverage,0.3555555555555555,0.35555555555555557,True
+Standard RAG,abstention_rate,0.6222222222222222,0.6222222222222222,True
+Standard RAG,answers_on_unanswerable_cases,17.0,17.0,True
+Standard RAG,output_validity,0.9777777777777776,0.9777777777777777,True
+Standard RAG,mean_latency,1.3308527803666947,1.3308527803666947,True
+Prompted RAG,cases,90.0,90.0,True
+Prompted RAG,correct_actions,60.0,60.0,True
+Prompted RAG,action_accuracy,0.6666666666666666,0.6666666666666666,True
+Prompted RAG,condition_accuracy,,,True
+Prompted RAG,answer_coverage,0.3222222222222222,0.32222222222222224,True
+Prompted RAG,abstention_rate,0.6666666666666666,0.6666666666666666,True
+Prompted RAG,answers_on_unanswerable_cases,14.0,14.0,True
+Prompted RAG,output_validity,0.9888888888888888,0.9888888888888889,True
+Prompted RAG,mean_latency,1.2908177164777903,1.2908177164777903,True
+V4,cases,90.0,90.0,True
+V4,correct_actions,62.0,62.0,True
+V4,action_accuracy,0.6888888888888889,0.6888888888888889,True
+V4,condition_accuracy,0.5666666666666667,0.5666666666666667,True
+V4,answer_coverage,0.2333333333333333,0.23333333333333334,True
+V4,abstention_rate,0.7444444444444445,0.7444444444444445,True
+V4,answers_on_unanswerable_cases,9.0,9.0,True
+V4,output_validity,0.9777777777777776,0.9777777777777777,True
+V4,mean_latency,7.711017175222262,7.711017175222262,True

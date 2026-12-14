@@ -1,0 +1,4 @@
+system,cases,valid_outputs,correct_actions,mean_latency
+Standard RAG,6,6,6,1.1674511059998924
+Prompted RAG,6,6,6,1.1874360431665991
+V4,6,5,5,7.081421573499938

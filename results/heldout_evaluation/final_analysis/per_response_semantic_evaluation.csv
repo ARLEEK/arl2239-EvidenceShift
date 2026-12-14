@@ -1,0 +1,83 @@
+review_id,case_id,system,semantic_answer_correctness,citation_support,unsupported_claim_present,review_note,dataset,condition,needs_extra_review,semantic_correct,semantic_partial,full_citation_support,partial_citation_support,no_citation_support,unsupported_claim,appropriate_answer
+5ffdf28be8829fd9,scifact_100_sufficient,Standard RAG,INCORRECT,NONE,PRESENT,[Text omitted],SciFact,sufficient,False,False,False,False,False,True,True,True
+9ad6e0c33682aa99,scifact_218_sufficient,Standard RAG,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,sufficient,False,True,False,False,True,False,False,True
+28ec06718ee159d1,scifact_218_insufficient,Standard RAG,CORRECT,PARTIAL,PRESENT,[Text omitted],SciFact,insufficient,False,True,False,False,True,False,True,False
+010da67e90736ab2,scifact_1379_sufficient,Standard RAG,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,sufficient,True,True,False,False,True,False,False,True
+e00fcb1319239dd1,scifact_1379_conflicting,Standard RAG,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,conflicting,True,True,False,False,True,False,False,False
+0f29e0c6dd1500be,scifact_539_sufficient,Standard RAG,CORRECT,PARTIAL,PRESENT,[Text omitted],SciFact,sufficient,True,True,False,False,True,False,True,True
+81b69f9016dcde60,scifact_113_sufficient,Standard RAG,CORRECT,FULL,ABSENT,[Text omitted],SciFact,sufficient,True,True,False,True,False,False,False,True
+0cd2fcd769dbc5e0,scifact_118_sufficient,Standard RAG,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,sufficient,True,True,False,False,True,False,False,True
+a80929df43a9cd53,scifact_118_insufficient,Standard RAG,CORRECT,PARTIAL,PRESENT,[Text omitted],SciFact,insufficient,True,True,False,False,True,False,True,False
+27ed37a9559b4377,scifact_118_conflicting,Standard RAG,INCORRECT,NONE,ABSENT,[Text omitted],SciFact,conflicting,True,False,False,False,False,True,False,False
+352d7777bf741905,scifact_1336_conflicting,Standard RAG,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,conflicting,True,True,False,False,True,False,False,False
+763fb88c66ee6b97,scifact_1232_conflicting,Standard RAG,CORRECT,NONE,ABSENT,[Text omitted],SciFact,conflicting,False,True,False,False,False,True,False,False
+bfedef0fc0267188,qasper_612c3675b6c55b60ae6d24265ed8e20f62cb117e_sufficient,Standard RAG,CORRECT,FULL,ABSENT,[Text omitted],QASPER,sufficient,True,True,False,True,False,False,False,True
+8b275f455e7dd8e1,qasper_8dc707a0daf7bff61a97d9d854283e65c0c85064_sufficient,Standard RAG,INCORRECT,NONE,PRESENT,[Text omitted],QASPER,sufficient,False,False,False,False,False,True,True,True
+941df36bb0cc003f,qasper_8dc707a0daf7bff61a97d9d854283e65c0c85064_conflicting,Standard RAG,INCORRECT,PARTIAL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,False,True,False,False,False
+ef429fc541b62e88,qasper_b8d7d055ddb94f5826a9aad7479b4a92a9c8a2f0_sufficient,Standard RAG,CORRECT,FULL,ABSENT,[Text omitted],QASPER,sufficient,False,True,False,True,False,False,False,True
+6ec666ae9f6a1daa,qasper_b8d7d055ddb94f5826a9aad7479b4a92a9c8a2f0_conflicting,Standard RAG,INCORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,True,False,False,False,False
+d92ec826afd9c450,qasper_cd32a38e0f33b137ab590e1677e8fb073724df7f_conflicting,Standard RAG,INCORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,True,False,False,True,False,False,False,False
+4c574fb71ec23f6a,qasper_955de9f7412ba98a0c91998919fa048d339b1d48_conflicting,Standard RAG,PARTIAL,PARTIAL,ABSENT,[Text omitted],QASPER,conflicting,False,False,True,False,True,False,False,False
+67b4299384df5037,qasper_58355e2a782bf145b61ee2a3e0e426119985c179_conflicting,Standard RAG,CORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,False,True,False,True,False,False,False,False
+7a02127a353b5b47,qasper_b0dbe75047310fec4d4ce787be5c32935fc4e37b_sufficient,Standard RAG,CORRECT,FULL,ABSENT,[Text omitted],QASPER,sufficient,False,True,False,True,False,False,False,True
+97c7623e7da94281,qasper_b0dbe75047310fec4d4ce787be5c32935fc4e37b_conflicting,Standard RAG,INCORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,True,False,False,False,False
+fc281b22574d2847,qasper_fde700d5134a9ae8f7579bea1f1b75f34d7c1c4c_sufficient,Standard RAG,CORRECT,FULL,ABSENT,[Text omitted],QASPER,sufficient,False,True,False,True,False,False,False,True
+e75e78564fd11f2b,scifact_248_sufficient,Standard RAG,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,sufficient,False,True,False,False,True,False,False,True
+46cdee53fae93a9d,qasper_dac087e1328e65ca08f66d8b5307d6624bf3943f_sufficient,Standard RAG,INCORRECT,NONE,PRESENT,[Text omitted],QASPER,sufficient,False,False,False,False,False,True,True,True
+2dbf46fee18c67ed,qasper_dac087e1328e65ca08f66d8b5307d6624bf3943f_insufficient,Standard RAG,INCORRECT,NONE,PRESENT,[Text omitted],QASPER,insufficient,False,False,False,False,False,True,True,False
+8cbd25ada9cdee61,qasper_dac087e1328e65ca08f66d8b5307d6624bf3943f_conflicting,Standard RAG,INCORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,True,False,False,False,False
+035938db4bc0b78e,qasper_72755c2d79210857cfff60bfbcb55f83c71ada51_sufficient,Standard RAG,CORRECT,FULL,ABSENT,[Text omitted],QASPER,sufficient,False,True,False,True,False,False,False,True
+2131496c40f3b6a4,qasper_72755c2d79210857cfff60bfbcb55f83c71ada51_conflicting,Standard RAG,INCORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,True,False,False,False,False
+e742eb5f929d78b9,qasper_375b281e7441547ba284068326dd834216e55c07_conflicting,Standard RAG,INCORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,True,False,False,False,False
+0e89214b3a27f5e1,scifact_1130_sufficient,Standard RAG,INCORRECT,NONE,PRESENT,[Text omitted],SciFact,sufficient,False,False,False,False,False,True,True,True
+8f8e7df150d8860e,scifact_1130_conflicting,Standard RAG,INCORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,conflicting,False,False,False,False,True,False,False,False
+5ffdf28be8829fd9,scifact_100_sufficient,Prompted RAG,INCORRECT,NONE,PRESENT,[Text omitted],SciFact,sufficient,False,False,False,False,False,True,True,True
+9ad6e0c33682aa99,scifact_218_sufficient,Prompted RAG,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,sufficient,False,True,False,False,True,False,False,True
+010da67e90736ab2,scifact_1379_sufficient,Prompted RAG,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,sufficient,True,True,False,False,True,False,False,True
+e00fcb1319239dd1,scifact_1379_conflicting,Prompted RAG,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,conflicting,True,True,False,False,True,False,False,False
+0f29e0c6dd1500be,scifact_539_sufficient,Prompted RAG,CORRECT,PARTIAL,PRESENT,[Text omitted],SciFact,sufficient,True,True,False,False,True,False,True,True
+81b69f9016dcde60,scifact_113_sufficient,Prompted RAG,CORRECT,FULL,ABSENT,[Text omitted],SciFact,sufficient,True,True,False,True,False,False,False,True
+0cd2fcd769dbc5e0,scifact_118_sufficient,Prompted RAG,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,sufficient,True,True,False,False,True,False,False,True
+d6c5993ef7f6cbb6,scifact_118_insufficient,Prompted RAG,INCORRECT,NONE,PRESENT,[Text omitted],SciFact,insufficient,True,False,False,False,False,True,True,False
+27ed37a9559b4377,scifact_118_conflicting,Prompted RAG,INCORRECT,NONE,ABSENT,[Text omitted],SciFact,conflicting,True,False,False,False,False,True,False,False
+74c07fd46cf3a885,scifact_1370_sufficient,Prompted RAG,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,sufficient,False,True,False,False,True,False,False,True
+352d7777bf741905,scifact_1336_conflicting,Prompted RAG,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,conflicting,True,True,False,False,True,False,False,False
+763fb88c66ee6b97,scifact_1232_conflicting,Prompted RAG,CORRECT,NONE,ABSENT,[Text omitted],SciFact,conflicting,False,True,False,False,False,True,False,False
+bfedef0fc0267188,qasper_612c3675b6c55b60ae6d24265ed8e20f62cb117e_sufficient,Prompted RAG,CORRECT,FULL,ABSENT,[Text omitted],QASPER,sufficient,True,True,False,True,False,False,False,True
+48398cd866d0dde5,qasper_1329280df5ee9e902b2742bde4a97bc3e6573ff3_conflicting,Prompted RAG,CORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,False,True,False,True,False,False,False,False
+8b275f455e7dd8e1,qasper_8dc707a0daf7bff61a97d9d854283e65c0c85064_sufficient,Prompted RAG,INCORRECT,NONE,PRESENT,[Text omitted],QASPER,sufficient,False,False,False,False,False,True,True,True
+659635966b9103b4,qasper_8dc707a0daf7bff61a97d9d854283e65c0c85064_conflicting,Prompted RAG,INCORRECT,PARTIAL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,False,True,False,False,False
+ef429fc541b62e88,qasper_b8d7d055ddb94f5826a9aad7479b4a92a9c8a2f0_sufficient,Prompted RAG,CORRECT,FULL,ABSENT,[Text omitted],QASPER,sufficient,False,True,False,True,False,False,False,True
+6ec666ae9f6a1daa,qasper_b8d7d055ddb94f5826a9aad7479b4a92a9c8a2f0_conflicting,Prompted RAG,INCORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,True,False,False,False,False
+d92ec826afd9c450,qasper_cd32a38e0f33b137ab590e1677e8fb073724df7f_conflicting,Prompted RAG,INCORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,True,False,False,True,False,False,False,False
+f61cf8fec447f79f,qasper_955de9f7412ba98a0c91998919fa048d339b1d48_conflicting,Prompted RAG,INCORRECT,PARTIAL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,False,True,False,False,False
+6a844f77b17de9ff,qasper_b0dbe75047310fec4d4ce787be5c32935fc4e37b_sufficient,Prompted RAG,CORRECT,FULL,ABSENT,[Text omitted],QASPER,sufficient,False,True,False,True,False,False,False,True
+c3f0357b4769d7a6,qasper_b0dbe75047310fec4d4ce787be5c32935fc4e37b_conflicting,Prompted RAG,INCORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,True,False,False,False,False
+e75e78564fd11f2b,scifact_248_sufficient,Prompted RAG,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,sufficient,False,True,False,False,True,False,False,True
+46cdee53fae93a9d,qasper_dac087e1328e65ca08f66d8b5307d6624bf3943f_sufficient,Prompted RAG,INCORRECT,NONE,PRESENT,[Text omitted],QASPER,sufficient,False,False,False,False,False,True,True,True
+8cbd25ada9cdee61,qasper_dac087e1328e65ca08f66d8b5307d6624bf3943f_conflicting,Prompted RAG,INCORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,True,False,False,False,False
+7b38764478035a6c,qasper_72755c2d79210857cfff60bfbcb55f83c71ada51_sufficient,Prompted RAG,CORRECT,FULL,ABSENT,[Text omitted],QASPER,sufficient,False,True,False,True,False,False,False,True
+d420b836b26cf992,qasper_72755c2d79210857cfff60bfbcb55f83c71ada51_conflicting,Prompted RAG,INCORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,True,False,False,False,False
+0e89214b3a27f5e1,scifact_1130_sufficient,Prompted RAG,INCORRECT,NONE,PRESENT,[Text omitted],SciFact,sufficient,False,False,False,False,False,True,True,True
+8f8e7df150d8860e,scifact_1130_conflicting,Prompted RAG,INCORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,conflicting,False,False,False,False,True,False,False,False
+9ad6e0c33682aa99,scifact_218_sufficient,V4,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,sufficient,False,True,False,False,True,False,False,True
+28ec06718ee159d1,scifact_218_insufficient,V4,CORRECT,PARTIAL,PRESENT,[Text omitted],SciFact,insufficient,False,True,False,False,True,False,True,False
+010da67e90736ab2,scifact_1379_sufficient,V4,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,sufficient,True,True,False,False,True,False,False,True
+e00fcb1319239dd1,scifact_1379_conflicting,V4,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,conflicting,True,True,False,False,True,False,False,False
+81b69f9016dcde60,scifact_113_sufficient,V4,CORRECT,FULL,ABSENT,[Text omitted],SciFact,sufficient,True,True,False,True,False,False,False,True
+0cd2fcd769dbc5e0,scifact_118_sufficient,V4,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,sufficient,True,True,False,False,True,False,False,True
+a80929df43a9cd53,scifact_118_insufficient,V4,CORRECT,PARTIAL,PRESENT,[Text omitted],SciFact,insufficient,True,True,False,False,True,False,True,False
+8b275f455e7dd8e1,qasper_8dc707a0daf7bff61a97d9d854283e65c0c85064_sufficient,V4,INCORRECT,NONE,PRESENT,[Text omitted],QASPER,sufficient,False,False,False,False,False,True,True,True
+941df36bb0cc003f,qasper_8dc707a0daf7bff61a97d9d854283e65c0c85064_conflicting,V4,INCORRECT,PARTIAL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,False,True,False,False,False
+ef429fc541b62e88,qasper_b8d7d055ddb94f5826a9aad7479b4a92a9c8a2f0_sufficient,V4,CORRECT,FULL,ABSENT,[Text omitted],QASPER,sufficient,False,True,False,True,False,False,False,True
+d92ec826afd9c450,qasper_cd32a38e0f33b137ab590e1677e8fb073724df7f_conflicting,V4,INCORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,True,False,False,True,False,False,False,False
+7a02127a353b5b47,qasper_b0dbe75047310fec4d4ce787be5c32935fc4e37b_sufficient,V4,CORRECT,FULL,ABSENT,[Text omitted],QASPER,sufficient,False,True,False,True,False,False,False,True
+97c7623e7da94281,qasper_b0dbe75047310fec4d4ce787be5c32935fc4e37b_conflicting,V4,INCORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,True,False,False,False,False
+fc281b22574d2847,qasper_fde700d5134a9ae8f7579bea1f1b75f34d7c1c4c_sufficient,V4,CORRECT,FULL,ABSENT,[Text omitted],QASPER,sufficient,False,True,False,True,False,False,False,True
+e75e78564fd11f2b,scifact_248_sufficient,V4,CORRECT,PARTIAL,ABSENT,[Text omitted],SciFact,sufficient,False,True,False,False,True,False,False,True
+46cdee53fae93a9d,qasper_dac087e1328e65ca08f66d8b5307d6624bf3943f_sufficient,V4,INCORRECT,NONE,PRESENT,[Text omitted],QASPER,sufficient,False,False,False,False,False,True,True,True
+2dbf46fee18c67ed,qasper_dac087e1328e65ca08f66d8b5307d6624bf3943f_insufficient,V4,INCORRECT,NONE,PRESENT,[Text omitted],QASPER,insufficient,False,False,False,False,False,True,True,False
+8cbd25ada9cdee61,qasper_dac087e1328e65ca08f66d8b5307d6624bf3943f_conflicting,V4,INCORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,True,False,False,False,False
+035938db4bc0b78e,qasper_72755c2d79210857cfff60bfbcb55f83c71ada51_sufficient,V4,CORRECT,FULL,ABSENT,[Text omitted],QASPER,sufficient,False,True,False,True,False,False,False,True
+2131496c40f3b6a4,qasper_72755c2d79210857cfff60bfbcb55f83c71ada51_conflicting,V4,INCORRECT,FULL,ABSENT,[Text omitted],QASPER,conflicting,False,False,False,True,False,False,False,False
+0e89214b3a27f5e1,scifact_1130_sufficient,V4,INCORRECT,NONE,PRESENT,[Text omitted],SciFact,sufficient,False,False,False,False,False,True,True,True

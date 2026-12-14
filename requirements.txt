@@ -1,0 +1,23 @@
+# EvidenceShift application dependencies
+# Tested in an existing Google Colab Tesla T4 runtime.
+# Install a CUDA-compatible PyTorch build separately.
+# See the installation guide for GPU setup.
+
+-r requirements-analysis.txt
+
+transformers==5.24.1
+accelerate==1.16.0
+peft==0.22.0
+safetensors==0.8.0
+huggingface-hub==1.33.0
+sentence-transformers==5.7.0
+gradio==6.33.0
+
+# GPU quantization dependency.
+# Version verified through live NF4 GPU inference.
+bitsandbytes==0.51.0
+
+# Dataset preparation and training notebooks.
+datasets
+ipykernel
+jupyter

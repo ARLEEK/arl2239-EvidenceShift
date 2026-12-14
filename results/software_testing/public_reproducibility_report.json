@@ -1,0 +1,20 @@
+{
+    "evaluation_cases": 90,
+    "system_predictions": 270,
+    "shared_candidates_verified": 90,
+    "numerical_metric_comparisons": 27,
+    "statistical_metric_comparisons": 20,
+    "semantic_annotations_preserved": 82,
+    "unique_semantic_reviews": 41,
+    "numerical_reproduction_passed": true,
+    "statistical_reproduction_passed": true,
+    "scientific_text_omitted": true,
+    "free_text_review_notes_omitted": true,
+    "original_statistical_script_unchanged": true,
+    "original_benchmark_integrity_passed": true,
+    "original_adapter_integrity_passed": true,
+    "public_adapter_integrity_passed": true,
+    "new_semantic_adjudication_performed": false,
+    "additional_model_inference_performed": false,
+    "github_publication_complete": false
+}

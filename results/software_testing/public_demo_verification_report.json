@@ -1,0 +1,18 @@
+{
+    "purpose": "Illustrative public demonstration smoke test",
+    "part_of_research_benchmark": false,
+    "gpu": "Tesla T4",
+    "demonstration_cases": 6,
+    "system_predictions": 18,
+    "valid_predictions": 17,
+    "shared_candidates_verified": 6,
+    "elapsed_seconds": 49.67229849500018,
+    "peak_allocated_gpu_memory_gib": 7.900966644287109,
+    "existing_loaded_models_reused": true,
+    "public_core_source_checksums_verified": true,
+    "independent_public_application_smoke_test_passed": true,
+    "fresh_public_cli_gpu_launch_tested": false,
+    "live_public_gradio_prediction_endpoint_tested": false,
+    "browser_rendering_tested": false,
+    "additional_training_performed": false
+}

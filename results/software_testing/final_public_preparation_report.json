@@ -1,0 +1,20 @@
+{
+    "public_unit_tests_passed": true,
+    "public_application_smoke_test_passed": true,
+    "public_cli_listing_passed": true,
+    "public_numerical_reproduction_passed": true,
+    "public_statistical_reproduction_passed": true,
+    "analysis_notebook_execution_passed": true,
+    "executed_notebook_code_cells": 7,
+    "public_files_before_final_report": 76,
+    "public_size_mib_before_final_report": 27.739306449890137,
+    "credential_pattern_findings": [],
+    "large_file_findings": [],
+    "excluded_sensitive_files": [],
+    "local_path_references": [],
+    "original_benchmark_integrity_passed": true,
+    "original_adapter_integrity_passed": true,
+    "public_adapter_integrity_passed": true,
+    "full_public_distribution_rights_verified": false,
+    "github_publication_performed": false
+}
