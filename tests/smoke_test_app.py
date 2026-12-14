@@ -32,9 +32,9 @@ if isinstance(loading_result, tuple):
         app.default_question
     ) = loading_result
 
-assert len(app.question_lookup) == 2
+assert len(app.question_lookup) == 6
 
-assert len(app.question_choices) == 2
+assert len(app.question_choices) == 6
 
 assert app.default_question in app.question_lookup
 
@@ -44,6 +44,16 @@ for question_key, condition_cases in app.question_lookup.items():
 
     assert len(condition_cases) == 3
 
+    expected_conditions = set()
+
+    for condition_name in app.EVIDENCE_CONDITIONS:
+
+        expected_conditions.add(
+            condition_name.lower()
+        )
+
+    assert set(condition_cases.keys()) == expected_conditions
+
     for condition_name, case in condition_cases.items():
 
         validate_case(case)
@@ -52,11 +62,11 @@ for question_key, condition_cases in app.question_lookup.items():
 
         case_count += 1
 
-assert case_count == 6
+assert case_count == 18
 
 print("[PASSED] Public question loading")
 
-print("[PASSED] Two question groups and six cases")
+print("[PASSED] Six question groups and eighteen cases")
 
 
 # ------------------------------------------------------------
@@ -72,7 +82,7 @@ with patch.object(
 
     app.initialize_application()
 
-assert len(app.question_lookup) == 2
+assert len(app.question_lookup) == 6
 
 assert app.model_state[
     "mocked_for_initialization_test"
@@ -144,7 +154,7 @@ print("[PASSED] Gradio server closed")
 # ------------------------------------------------------------
 
 report = {
-    "public_question_groups": 2,
+    "public_question_groups": len(app.question_lookup),
 
     "public_demonstration_cases": case_count,
 
@@ -174,7 +184,7 @@ report = {
 report_path = (
     Path("results")
     / "software_testing"
-    / "public_application_smoke_report.json"
+    / "expanded_public_application_smoke_report.json"
 )
 
 report_path.parent.mkdir(

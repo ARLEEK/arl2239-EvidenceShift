@@ -132,6 +132,22 @@ PyTorch 2.14.1+cu130 and 14.56 GiB of GPU memory.
 
 See [GPU environment](docs/tested_gpu_environment.json).
 
+## Expanded public demonstration inputs
+
+The public application includes eighteen fictional cases
+organized into six question groups, with three evidence
+conditions per question.
+
+The original six cases are retained alongside twelve additional
+post-evaluation illustrative stress-test cases.
+
+The application performs live model inference using the
+supplied evidence passages. Open-corpus retrieval is disabled
+in the public demonstration.
+
+No original scientific benchmark or Google Drive access is
+required for public demonstration mode.
+
 ## Interactive demonstration
 
 ~~~bash
@@ -172,8 +188,63 @@ validity, latency and verification decisions.
 | Prompted RAG | 6/6 | 6/6 |
 | EvidenceShift V4 | 5/6 | 5/6 |
 
+The table above describes the original six-case public
+demonstration, not the expanded eighteen-case release.
+
 The conflicting plant example produced an invalid V4 output.
 This failure is retained.
+
+### Additional illustrative stress tests
+
+The expanded public demonstration contains eighteen fictional
+cases across six question groups. Each question has sufficient,
+insufficient and conflicting evidence conditions.
+
+The original six demonstration cases are preserved. Twelve
+additional cases were created after the original research
+evaluation to illustrate evidence-grounding challenges.
+
+All twelve additional cases were evaluated using the original
+generator, trained verifier adapter, prompts and shared inference
+implementation without retraining.
+
+| System | Correct actions | Action accuracy | Valid outputs | Inappropriate answers | Mean latency |
+|---|---:|---:|---:|---:|---:|
+| Standard RAG | 9/12 | 75.00% | 12/12 | 3 | 1.3093 s |
+| Prompted RAG | 6/12 | 50.00% | 12/12 | 6 | 1.3036 s |
+| EvidenceShift V4 | 10/12 | 83.33% | 12/12 | 2 | 6.8714 s |
+
+All twelve comparisons completed without execution errors.
+Total comparison time was 98.2757 seconds, excluding model
+initialization. Peak allocated GPU memory was 7.8914 GiB.
+
+V4 latency includes the shared Standard RAG candidate generation
+and the additional verification stage.
+
+In the conflicting population example, both baseline systems
+answered Treatment B despite contradictory evidence. V4 detected
+the conflicting evidence and rejected the original candidate.
+
+V4 did not resolve every conflict. It incorrectly answered the
+conflicting enzyme and causality examples.
+
+These results are illustrative, not an independent research
+benchmark. The population example was selected for the
+demonstration after inspecting the complete stress-test results.
+
+Action accuracy measures agreement with the expected ANSWER or
+ABSTAIN action. Structural validity does not establish semantic
+answer or citation correctness.
+
+All additional inputs, predictions, failures and calculated
+statistics are preserved separately from the original research
+evaluation.
+
+See [illustrative stress-test results](results/illustrative_stress_tests/)
+for the complete inputs, raw outputs, summary and CSV tables.
+
+The original 90-case held-out research evaluation remains
+unchanged and is reported separately.
 
 These observations are software demonstration results,
 not additional research benchmark measurements.
@@ -253,6 +324,14 @@ GPU runtime without mounting Google Drive.
 | Repository integrity | Clean working directory |
 | Fresh Colab T4 environment | Verified |
 | Independent Colab GitHub clone | Passed |
+| Fresh Colab GPU dependency installation | Passed |
+| Colab software unit tests | Passed |
+| Colab mocked application smoke test | Passed |
+| Standalone public GPU CLI inference | Passed |
+| Standalone live Gradio HTTP startup | Passed |
+| Live Gradio client connectivity | Passed |
+| Original browser demonstration | 6/6 comparisons completed |
+| Additional notebook stress tests | 12/12 comparisons completed |
 
 
 The independent macOS installation revealed missing
@@ -266,6 +345,18 @@ See [Software testing](docs/TESTING.md) and
 
 The mocked application test does not establish successful
 live model inference.
+
+Separate independent GPU testing established successful
+dependency installation, standalone CLI execution, live Gradio
+startup, client connectivity and browser-based inference on
+all six original public examples.
+
+The additional twelve stress-test comparisons were executed
+using the same loaded models and unchanged shared implementation.
+
+An expanded browser interface was also constructed using those
+loaded models. This notebook-based initialization is distinct
+from a fresh standalone launch of the expanded release.
 
 ## Documentation
 
@@ -287,9 +378,13 @@ live model inference.
 - Exact upstream model revisions were not pinned.
 - Clean CPU installation, numerical reproduction and mocked
   application testing were independently verified on macOS.
-- Fresh GPU dependency installation, public GPU CLI inference,
-  live public Gradio prediction and browser rendering remain
-  pending independent verification.
+- Fresh GPU dependency installation, standalone CLI inference
+  and browser-based live inference were independently verified
+  for the original public release.
+- The additional fictional stress tests are illustrative and
+  do not establish generalization to unseen scientific datasets.
+- The expanded standalone application passed fresh Colab GPU
+  verification, including live CLI inference and Gradio startup.
 - The full 90-case GPU evaluation has not been rerun from
   the public release.
 

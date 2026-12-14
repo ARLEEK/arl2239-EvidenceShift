@@ -230,6 +230,25 @@ existing model allocations.
 
 Run only one comparison at a time.
 
+Avoid starting a second application process while the
+generator and verifier are already loaded in another
+Python process or notebook.
+
+Inspect active GPU processes with:
+
+~~~bash
+nvidia-smi
+~~~
+
+Stop the existing application server before launching
+another instance. Save any notebook results and logs
+before restarting the Colab runtime.
+
+The additional twelve-case stress test recorded peak
+allocated GPU memory of 7.8914 GiB on a Tesla T4.
+Actual device memory usage can be higher because of
+reserved allocations and other GPU processes.
+
 If memory remains insufficient, use a GPU with more
 available memory.
 
@@ -294,6 +313,21 @@ The structured response validators detect these errors.
 An invalid response is not equivalent to a successful
 abstention.
 
+An invalid V4 verifier response was observed in the
+conflicting seedling lighting example during both original
+public testing and independent browser testing.
+
+The application completed the comparison and displayed
+the invalid-output status rather than treating it as a
+successful abstention.
+
+After inspecting the validation status, the user can
+select another question or evidence condition and run
+another comparison.
+
+A subsequent model response may differ. Do not discard
+the original invalid result when reporting reliability.
+
 Inspect the saved raw response and validation error
 when investigating model behavior.
 
@@ -337,6 +371,18 @@ Use the optional Gradio sharing mode:
 
 Sharing-link availability depends on the external
 Gradio service and network conditions.
+
+The notebook launch cell normally remains active while
+the server is running.
+
+If the sharing link fails, check the application logs,
+network connection and model initialization status.
+
+A successful local HTTP startup does not by itself
+establish external sharing-link availability.
+
+Do not publish temporary sharing URLs as permanent
+demonstration links.
 
 Stop the application when finished.
 

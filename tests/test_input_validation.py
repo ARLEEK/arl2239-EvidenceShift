@@ -46,7 +46,7 @@ class InputValidationTests(unittest.TestCase):
 
             sample_cases = json.load(file)
 
-        self.assertEqual(len(sample_cases), 6)
+        self.assertEqual(len(sample_cases), 18)
 
         for sample_case in sample_cases:
 

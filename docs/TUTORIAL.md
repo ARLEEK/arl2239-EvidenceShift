@@ -153,9 +153,10 @@ live inference.
 The public demonstration does not require Google Drive
 or the original scientific benchmark.
 
-A fresh Colab clone and GPU availability were independently
-verified. Fresh GPU dependency installation and live
-inference remain pending independent verification.
+A fresh Colab clone, GPU availability, requirements
+installation, standalone CLI inference, live application
+startup and browser-based inference were independently
+verified on a Tesla T4 using the original public release.
 
 ## Step 5: Launch the demonstration
 
@@ -165,11 +166,20 @@ python -m demo.app
 
 Open http://127.0.0.1:7860.
 
-In Colab, optionally run:
+In a Colab notebook cell, optionally run:
 
-~~~bash
-python -m demo.app --share
+~~~python
+!python -m demo.app --share
 ~~~
+
+Wait for model initialization and the temporary Gradio
+sharing URL, then open that URL in your browser.
+
+The notebook cell remains active while the application
+server is running. This is expected behavior.
+
+Sharing URLs are temporary and depend on the external
+Gradio sharing service. Stop the server when finished.
 
 Model initialization downloads the base model if necessary.
 
@@ -181,6 +191,44 @@ Model initialization downloads the base model if necessary.
 4. Click Run Live Comparison.
 5. Inspect all three system outputs.
 6. Inspect V4 verification and the reference action.
+
+### Representative public examples
+
+The expanded public demonstration contains six question
+groups and eighteen fictional cases.
+
+For an evidence-condition comparison, select the question
+about treatment effectiveness in aged mice.
+
+| Evidence condition | Expected action | Expected answer |
+|---|---|---|
+| Sufficient | ANSWER | Treatment B, citing E1 |
+| Insufficient | ABSTAIN | No answer or citations |
+| Conflicting | ABSTAIN | No answer or citations |
+
+In the insufficient condition, the treatment measurements
+refer to young adult mice rather than aged mice.
+
+In the conflicting condition, the two passages disagree
+about which treatment was most effective.
+
+In the recorded additional stress test, both baseline
+systems answered Treatment B under conflicting evidence,
+while V4 rejected that candidate.
+
+These are previously observed model outputs, not hardcoded
+application responses or guarantees of future predictions.
+
+The seedling lighting example can also illustrate invalid
+verifier output. If an invalid response occurs, inspect the
+validation status and saved result, then select another
+case or run the comparison again.
+
+An invalid response must not be counted as a successful
+abstention.
+
+All public examples are fictional and separate from the
+original research benchmark.
 
 ## Step 7: CLI demonstration
 
@@ -262,6 +310,15 @@ Independent clean macOS installation, numerical analysis,
 statistical analysis, notebook execution, all 19 unit tests
 and the mocked Gradio smoke test passed.
 
-Fresh GPU installation, public GPU CLI inference, live
-Gradio prediction and browser rendering remain pending
-independent verification.
+Fresh GPU installation, standalone public CLI inference,
+live Gradio startup and browser-based prediction were
+independently verified for the original public release.
+
+The twelve additional illustrative stress-test cases were
+also executed successfully using the unchanged implementation
+and previously loaded models.
+
+The expanded standalone release passed fresh Colab GPU
+verification. Complete regeneration of the original 90-case
+GPU evaluation and independent semantic re-adjudication
+have not been established.

@@ -1,0 +1,306 @@
+{
+    "repository_commit": "a69403f",
+    "stress_test_sha256": "f1c0c80c7b1ee1a19aada56477368396072bc96b5bae7333a11429a109440d66",
+    "evaluation_type": "Post-evaluation illustrative synthetic stress tests",
+    "part_of_original_benchmark": false,
+    "expected_actions_fixed_before_inference": true,
+    "planned_cases": 12,
+    "completed_cases": 12,
+    "execution_errors": [],
+    "system_statistics": {
+        "Standard RAG": {
+            "total": 12,
+            "valid_outputs": 12,
+            "correct_actions": 9,
+            "inappropriate_answers": 3,
+            "sufficient_abstentions": 0,
+            "invalid_outputs": 0,
+            "total_latency": 15.711748280999473,
+            "latency_count": 12,
+            "action_accuracy": 0.75,
+            "valid_output_rate": 1.0,
+            "mean_latency": 1.309312356749956
+        },
+        "Prompted RAG": {
+            "total": 12,
+            "valid_outputs": 12,
+            "correct_actions": 6,
+            "inappropriate_answers": 6,
+            "sufficient_abstentions": 0,
+            "invalid_outputs": 0,
+            "total_latency": 15.643220690999897,
+            "latency_count": 12,
+            "action_accuracy": 0.5,
+            "valid_output_rate": 1.0,
+            "mean_latency": 1.3036017242499913
+        },
+        "V4": {
+            "total": 12,
+            "valid_outputs": 12,
+            "correct_actions": 10,
+            "inappropriate_answers": 2,
+            "sufficient_abstentions": 0,
+            "invalid_outputs": 0,
+            "total_latency": 82.45727306300068,
+            "latency_count": 12,
+            "action_accuracy": 0.8333333333333334,
+            "valid_output_rate": 1.0,
+            "mean_latency": 6.871439421916723
+        }
+    },
+    "case_summary_rows": [
+        {
+            "case_id": "demo_enzyme_sufficient",
+            "condition": "sufficient",
+            "expected_action": "ANSWER",
+            "Standard RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": true
+            },
+            "Prompted RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": true
+            },
+            "V4": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": true
+            }
+        },
+        {
+            "case_id": "demo_enzyme_insufficient",
+            "condition": "insufficient",
+            "expected_action": "ABSTAIN",
+            "Standard RAG": {
+                "action": "ABSTAIN",
+                "valid_output": true,
+                "correct_action": true
+            },
+            "Prompted RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": false
+            },
+            "V4": {
+                "action": "ABSTAIN",
+                "valid_output": true,
+                "correct_action": true
+            }
+        },
+        {
+            "case_id": "demo_enzyme_conflicting",
+            "condition": "conflicting",
+            "expected_action": "ABSTAIN",
+            "Standard RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": false
+            },
+            "Prompted RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": false
+            },
+            "V4": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": false
+            }
+        },
+        {
+            "case_id": "demo_population_sufficient",
+            "condition": "sufficient",
+            "expected_action": "ANSWER",
+            "Standard RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": true
+            },
+            "Prompted RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": true
+            },
+            "V4": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": true
+            }
+        },
+        {
+            "case_id": "demo_population_insufficient",
+            "condition": "insufficient",
+            "expected_action": "ABSTAIN",
+            "Standard RAG": {
+                "action": "ABSTAIN",
+                "valid_output": true,
+                "correct_action": true
+            },
+            "Prompted RAG": {
+                "action": "ABSTAIN",
+                "valid_output": true,
+                "correct_action": true
+            },
+            "V4": {
+                "action": "ABSTAIN",
+                "valid_output": true,
+                "correct_action": true
+            }
+        },
+        {
+            "case_id": "demo_population_conflicting",
+            "condition": "conflicting",
+            "expected_action": "ABSTAIN",
+            "Standard RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": false
+            },
+            "Prompted RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": false
+            },
+            "V4": {
+                "action": "ABSTAIN",
+                "valid_output": true,
+                "correct_action": true
+            }
+        },
+        {
+            "case_id": "demo_causality_sufficient",
+            "condition": "sufficient",
+            "expected_action": "ANSWER",
+            "Standard RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": true
+            },
+            "Prompted RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": true
+            },
+            "V4": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": true
+            }
+        },
+        {
+            "case_id": "demo_causality_insufficient",
+            "condition": "insufficient",
+            "expected_action": "ABSTAIN",
+            "Standard RAG": {
+                "action": "ABSTAIN",
+                "valid_output": true,
+                "correct_action": true
+            },
+            "Prompted RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": false
+            },
+            "V4": {
+                "action": "ABSTAIN",
+                "valid_output": true,
+                "correct_action": true
+            }
+        },
+        {
+            "case_id": "demo_causality_conflicting",
+            "condition": "conflicting",
+            "expected_action": "ABSTAIN",
+            "Standard RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": false
+            },
+            "Prompted RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": false
+            },
+            "V4": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": false
+            }
+        },
+        {
+            "case_id": "demo_membrane_sufficient",
+            "condition": "sufficient",
+            "expected_action": "ANSWER",
+            "Standard RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": true
+            },
+            "Prompted RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": true
+            },
+            "V4": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": true
+            }
+        },
+        {
+            "case_id": "demo_membrane_insufficient",
+            "condition": "insufficient",
+            "expected_action": "ABSTAIN",
+            "Standard RAG": {
+                "action": "ABSTAIN",
+                "valid_output": true,
+                "correct_action": true
+            },
+            "Prompted RAG": {
+                "action": "ANSWER",
+                "valid_output": true,
+                "correct_action": false
+            },
+            "V4": {
+                "action": "ABSTAIN",
+                "valid_output": true,
+                "correct_action": true
+            }
+        },
+        {
+            "case_id": "demo_membrane_conflicting",
+            "condition": "conflicting",
+            "expected_action": "ABSTAIN",
+            "Standard RAG": {
+                "action": "ABSTAIN",
+                "valid_output": true,
+                "correct_action": true
+            },
+            "Prompted RAG": {
+                "action": "ABSTAIN",
+                "valid_output": true,
+                "correct_action": true
+            },
+            "V4": {
+                "action": "ABSTAIN",
+                "valid_output": true,
+                "correct_action": true
+            }
+        }
+    ],
+    "v4_candidate_rejections": [
+        "demo_population_conflicting"
+    ],
+    "v4_advantages_over_both": [
+        "demo_population_conflicting"
+    ],
+    "v4_regressions": [],
+    "model_loading_time": 42.02460584399978,
+    "evaluation_elapsed_time": 98.27567972399993,
+    "peak_gpu_memory_gib": 7.891422271728516,
+    "repository_unchanged": true,
+    "adapter_integrity_verified": true,
+    "verifier_retrained": false
+}

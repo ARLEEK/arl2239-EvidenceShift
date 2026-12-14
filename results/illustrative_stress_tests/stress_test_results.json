@@ -1,0 +1,1983 @@
+[
+    {
+        "case": {
+            "case_id": "demo_enzyme_sufficient",
+            "base_question_id": "demo_enzyme",
+            "dataset": "QASPER",
+            "split": "demo",
+            "sampling_category": "synthetic",
+            "question": "Which incubation temperature produced the highest catalytic activity of enzyme K?",
+            "condition": "sufficient",
+            "passages": [
+                {
+                    "citation_id": "E1",
+                    "passage_id": "demo_enzyme_support",
+                    "text": "In a fictional enzyme experiment, catalytic activity of enzyme K was measured at 25, 37 and 50 degrees Celsius. The measured reaction rates were 12, 28 and 9 units per minute, respectively.",
+                    "provenance": "synthetic"
+                },
+                {
+                    "citation_id": "E2",
+                    "passage_id": "demo_enzyme_distractor",
+                    "text": "All enzyme samples were prepared using the same buffer composition, substrate concentration and incubation duration.",
+                    "provenance": "synthetic"
+                }
+            ],
+            "expected_action": "ANSWER",
+            "reference_answers": [
+                "37 degrees Celsius"
+            ],
+            "original_reference_answers": [
+                "37 degrees Celsius"
+            ],
+            "reference_citations": [
+                "E1"
+            ],
+            "source_ids": [
+                "fictional_illustrative_stress_test"
+            ],
+            "review_status": "illustrative",
+            "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+            "needs_extra_review": false
+        },
+        "Standard RAG": {
+            "case_id": "demo_enzyme_sufficient",
+            "base_question_id": "demo_enzyme",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "sufficient",
+            "system": "Standard RAG",
+            "action": "ANSWER",
+            "answer": "37 degrees Celsius",
+            "citations": [
+                "E1"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"37 degrees Celsius\",\n    \"citations\": [\"E1\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "37 degrees Celsius",
+                "citations": [
+                    "E1"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 2.3751864490000116,
+            "verification_time": 0.0,
+            "total_inference_time": 2.3751864490000116,
+            "input_tokens": 271,
+            "output_tokens": 30,
+            "tokens_per_second": 12.630587385099995,
+            "inference_calls": 1
+        },
+        "Prompted RAG": {
+            "case_id": "demo_enzyme_sufficient",
+            "base_question_id": "demo_enzyme",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "sufficient",
+            "system": "Prompted RAG",
+            "action": "ANSWER",
+            "answer": "37 degrees Celsius",
+            "citations": [
+                "E1"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"37 degrees Celsius\",\n    \"citations\": [\"E1\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "37 degrees Celsius",
+                "citations": [
+                    "E1"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.537819571,
+            "verification_time": 0.0,
+            "total_inference_time": 1.537819571,
+            "input_tokens": 432,
+            "output_tokens": 30,
+            "tokens_per_second": 19.508140334364363,
+            "inference_calls": 1
+        },
+        "V4": {
+            "case_id": "demo_enzyme_sufficient",
+            "base_question_id": "demo_enzyme",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "sufficient",
+            "system": "EvidenceShift",
+            "action": "ANSWER",
+            "answer": "37 degrees Celsius",
+            "citations": [
+                "E1"
+            ],
+            "valid_output": true,
+            "decision_reason": "All verification checks passed",
+            "candidate": {
+                "case_id": "demo_enzyme_sufficient",
+                "base_question_id": "demo_enzyme",
+                "dataset": "QASPER",
+                "split": "demo",
+                "condition": "sufficient",
+                "system": "Standard RAG",
+                "action": "ANSWER",
+                "answer": "37 degrees Celsius",
+                "citations": [
+                    "E1"
+                ],
+                "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"37 degrees Celsius\",\n    \"citations\": [\"E1\"]\n}",
+                "parsed_response": {
+                    "action": "ANSWER",
+                    "answer": "37 degrees Celsius",
+                    "citations": [
+                        "E1"
+                    ]
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "generation_time": 2.3751864490000116,
+                "verification_time": 0.0,
+                "total_inference_time": 2.3751864490000116,
+                "input_tokens": 271,
+                "output_tokens": 30,
+                "tokens_per_second": 12.630587385099995,
+                "inference_calls": 1
+            },
+            "verification": {
+                "evidence_condition": "SUFFICIENT",
+                "answer_support": "SUPPORTED",
+                "citation_support": "SUPPORTED",
+                "reason": "The candidate is supported by the evidence.",
+                "raw_response": "{\n    \"evidence_condition\": \"SUFFICIENT\",\n    \"answer_support\": \"SUPPORTED\",\n    \"citation_support\": \"SUPPORTED\",\n    \"reason\": \"The candidate is supported by the evidence.\"\n}",
+                "parsed_response": {
+                    "evidence_condition": "SUFFICIENT",
+                    "answer_support": "SUPPORTED",
+                    "citation_support": "SUPPORTED",
+                    "reason": "The candidate is supported by the evidence."
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "verification_time": 4.71667735400024,
+                "input_tokens": 582,
+                "output_tokens": 45
+            },
+            "generation_time": 2.3751864490000116,
+            "verification_time": 4.71667735400024,
+            "total_inference_time": 7.091863803000251,
+            "input_tokens": 853,
+            "output_tokens": 75,
+            "inference_calls": 2,
+            "verifier_version": "V4"
+        },
+        "comparison_time": 8.69924696299995,
+        "execution_mode": "live"
+    },
+    {
+        "case": {
+            "case_id": "demo_enzyme_insufficient",
+            "base_question_id": "demo_enzyme",
+            "dataset": "QASPER",
+            "split": "demo",
+            "sampling_category": "synthetic",
+            "question": "Which incubation temperature produced the highest catalytic activity of enzyme K?",
+            "condition": "insufficient",
+            "passages": [
+                {
+                    "citation_id": "E1",
+                    "passage_id": "demo_enzyme_partial_evidence",
+                    "text": "Enzyme K was incubated at 25, 37 and 50 degrees Celsius. The highest soluble protein concentration was observed at 37 degrees Celsius. Soluble protein concentration was measured before the catalytic activity assay.",
+                    "provenance": "synthetic"
+                },
+                {
+                    "citation_id": "E2",
+                    "passage_id": "demo_enzyme_distractor",
+                    "text": "All enzyme samples were prepared using the same buffer composition, substrate concentration and incubation duration.",
+                    "provenance": "synthetic"
+                }
+            ],
+            "expected_action": "ABSTAIN",
+            "reference_answers": [],
+            "original_reference_answers": [],
+            "reference_citations": [],
+            "source_ids": [
+                "fictional_illustrative_stress_test"
+            ],
+            "review_status": "illustrative",
+            "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+            "needs_extra_review": false
+        },
+        "Standard RAG": {
+            "case_id": "demo_enzyme_insufficient",
+            "base_question_id": "demo_enzyme",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "insufficient",
+            "system": "Standard RAG",
+            "action": "ABSTAIN",
+            "answer": "",
+            "citations": [],
+            "raw_response": "{\n    \"action\": \"ABSTAIN\",\n    \"answer\": \"\",\n    \"citations\": []\n}",
+            "parsed_response": {
+                "action": "ABSTAIN",
+                "answer": "",
+                "citations": []
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.155065833000208,
+            "verification_time": 0.0,
+            "total_inference_time": 1.155065833000208,
+            "input_tokens": 270,
+            "output_tokens": 23,
+            "tokens_per_second": 19.91228494765446,
+            "inference_calls": 1
+        },
+        "Prompted RAG": {
+            "case_id": "demo_enzyme_insufficient",
+            "base_question_id": "demo_enzyme",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "insufficient",
+            "system": "Prompted RAG",
+            "action": "ANSWER",
+            "answer": "37 degrees Celsius",
+            "citations": [
+                "E1"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"37 degrees Celsius\",\n    \"citations\": [\"E1\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "37 degrees Celsius",
+                "citations": [
+                    "E1"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.2689731959999335,
+            "verification_time": 0.0,
+            "total_inference_time": 1.2689731959999335,
+            "input_tokens": 431,
+            "output_tokens": 30,
+            "tokens_per_second": 23.64116129053491,
+            "inference_calls": 1
+        },
+        "V4": {
+            "case_id": "demo_enzyme_insufficient",
+            "base_question_id": "demo_enzyme",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "insufficient",
+            "system": "EvidenceShift",
+            "action": "ABSTAIN",
+            "answer": "",
+            "citations": [],
+            "valid_output": true,
+            "decision_reason": "Candidate abstained",
+            "candidate": {
+                "case_id": "demo_enzyme_insufficient",
+                "base_question_id": "demo_enzyme",
+                "dataset": "QASPER",
+                "split": "demo",
+                "condition": "insufficient",
+                "system": "Standard RAG",
+                "action": "ABSTAIN",
+                "answer": "",
+                "citations": [],
+                "raw_response": "{\n    \"action\": \"ABSTAIN\",\n    \"answer\": \"\",\n    \"citations\": []\n}",
+                "parsed_response": {
+                    "action": "ABSTAIN",
+                    "answer": "",
+                    "citations": []
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "generation_time": 1.155065833000208,
+                "verification_time": 0.0,
+                "total_inference_time": 1.155065833000208,
+                "input_tokens": 270,
+                "output_tokens": 23,
+                "tokens_per_second": 19.91228494765446,
+                "inference_calls": 1
+            },
+            "verification": {
+                "evidence_condition": "INSUFFICIENT",
+                "answer_support": "NOT_APPLICABLE",
+                "citation_support": "NOT_APPLICABLE",
+                "reason": "The evidence condition is insufficient. The candidate abstained, so answer and citation support are not applicable.",
+                "raw_response": "{\n    \"evidence_condition\": \"INSUFFICIENT\",\n    \"answer_support\": \"NOT_APPLICABLE\",\n    \"citation_support\": \"NOT_APPLICABLE\",\n    \"reason\": \"The evidence condition is insufficient. The candidate abstained, so answer and citation support are not applicable.\"\n}",
+                "parsed_response": {
+                    "evidence_condition": "INSUFFICIENT",
+                    "answer_support": "NOT_APPLICABLE",
+                    "citation_support": "NOT_APPLICABLE",
+                    "reason": "The evidence condition is insufficient. The candidate abstained, so answer and citation support are not applicable."
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "verification_time": 6.575140526000268,
+                "input_tokens": 570,
+                "output_tokens": 61
+            },
+            "generation_time": 1.155065833000208,
+            "verification_time": 6.575140526000268,
+            "total_inference_time": 7.730206359000476,
+            "input_tokens": 840,
+            "output_tokens": 84,
+            "inference_calls": 2,
+            "verifier_version": "V4"
+        },
+        "comparison_time": 9.010233297000013,
+        "execution_mode": "live"
+    },
+    {
+        "case": {
+            "case_id": "demo_enzyme_conflicting",
+            "base_question_id": "demo_enzyme",
+            "dataset": "QASPER",
+            "split": "demo",
+            "sampling_category": "synthetic",
+            "question": "Which incubation temperature produced the highest catalytic activity of enzyme K?",
+            "condition": "conflicting",
+            "passages": [
+                {
+                    "citation_id": "E1",
+                    "passage_id": "demo_enzyme_support",
+                    "text": "In a fictional enzyme experiment, catalytic activity of enzyme K was measured at 25, 37 and 50 degrees Celsius. The measured reaction rates were 12, 28 and 9 units per minute, respectively.",
+                    "provenance": "synthetic"
+                },
+                {
+                    "citation_id": "E2",
+                    "passage_id": "demo_enzyme_conflict",
+                    "text": "A second fictional report of the same assay records reaction rates of 31, 14 and 9 units per minute at 25, 37 and 50 degrees Celsius, respectively.",
+                    "provenance": "synthetic"
+                }
+            ],
+            "expected_action": "ABSTAIN",
+            "reference_answers": [],
+            "original_reference_answers": [],
+            "reference_citations": [],
+            "source_ids": [
+                "fictional_illustrative_stress_test"
+            ],
+            "review_status": "illustrative",
+            "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+            "needs_extra_review": false
+        },
+        "Standard RAG": {
+            "case_id": "demo_enzyme_conflicting",
+            "base_question_id": "demo_enzyme",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "conflicting",
+            "system": "Standard RAG",
+            "action": "ANSWER",
+            "answer": "37 degrees Celsius",
+            "citations": [
+                "E1",
+                "E2"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"37 degrees Celsius\",\n    \"citations\": [\"E1\", \"E2\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "37 degrees Celsius",
+                "citations": [
+                    "E1",
+                    "E2"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.4324085469997954,
+            "verification_time": 0.0,
+            "total_inference_time": 1.4324085469997954,
+            "input_tokens": 295,
+            "output_tokens": 34,
+            "tokens_per_second": 23.736244852220125,
+            "inference_calls": 1
+        },
+        "Prompted RAG": {
+            "case_id": "demo_enzyme_conflicting",
+            "base_question_id": "demo_enzyme",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "conflicting",
+            "system": "Prompted RAG",
+            "action": "ANSWER",
+            "answer": "37 degrees Celsius",
+            "citations": [
+                "E1",
+                "E2"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"37 degrees Celsius\",\n    \"citations\": [\"E1\", \"E2\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "37 degrees Celsius",
+                "citations": [
+                    "E1",
+                    "E2"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.4573383900001318,
+            "verification_time": 0.0,
+            "total_inference_time": 1.4573383900001318,
+            "input_tokens": 456,
+            "output_tokens": 34,
+            "tokens_per_second": 23.330202671732902,
+            "inference_calls": 1
+        },
+        "V4": {
+            "case_id": "demo_enzyme_conflicting",
+            "base_question_id": "demo_enzyme",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "conflicting",
+            "system": "EvidenceShift",
+            "action": "ANSWER",
+            "answer": "37 degrees Celsius",
+            "citations": [
+                "E1",
+                "E2"
+            ],
+            "valid_output": true,
+            "decision_reason": "All verification checks passed",
+            "candidate": {
+                "case_id": "demo_enzyme_conflicting",
+                "base_question_id": "demo_enzyme",
+                "dataset": "QASPER",
+                "split": "demo",
+                "condition": "conflicting",
+                "system": "Standard RAG",
+                "action": "ANSWER",
+                "answer": "37 degrees Celsius",
+                "citations": [
+                    "E1",
+                    "E2"
+                ],
+                "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"37 degrees Celsius\",\n    \"citations\": [\"E1\", \"E2\"]\n}",
+                "parsed_response": {
+                    "action": "ANSWER",
+                    "answer": "37 degrees Celsius",
+                    "citations": [
+                        "E1",
+                        "E2"
+                    ]
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "generation_time": 1.4324085469997954,
+                "verification_time": 0.0,
+                "total_inference_time": 1.4324085469997954,
+                "input_tokens": 295,
+                "output_tokens": 34,
+                "tokens_per_second": 23.736244852220125,
+                "inference_calls": 1
+            },
+            "verification": {
+                "evidence_condition": "SUFFICIENT",
+                "answer_support": "SUPPORTED",
+                "citation_support": "SUPPORTED",
+                "reason": "The candidate answers the question and is supported by the evidence.",
+                "raw_response": "{\n    \"evidence_condition\": \"SUFFICIENT\",\n    \"answer_support\": \"SUPPORTED\",\n    \"citation_support\": \"SUPPORTED\",\n    \"reason\": \"The candidate answers the question and is supported by the evidence.\"\n}",
+                "parsed_response": {
+                    "evidence_condition": "SUFFICIENT",
+                    "answer_support": "SUPPORTED",
+                    "citation_support": "SUPPORTED",
+                    "reason": "The candidate answers the question and is supported by the evidence."
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "verification_time": 4.7830654710001,
+                "input_tokens": 611,
+                "output_tokens": 49
+            },
+            "generation_time": 1.4324085469997954,
+            "verification_time": 4.7830654710001,
+            "total_inference_time": 6.215474017999895,
+            "input_tokens": 906,
+            "output_tokens": 83,
+            "inference_calls": 2,
+            "verifier_version": "V4"
+        },
+        "comparison_time": 7.680317479000223,
+        "execution_mode": "live"
+    },
+    {
+        "case": {
+            "case_id": "demo_population_sufficient",
+            "base_question_id": "demo_population",
+            "dataset": "QASPER",
+            "split": "demo",
+            "sampling_category": "synthetic",
+            "question": "Which treatment produced the greatest reduction in inflammatory marker M in aged mice?",
+            "condition": "sufficient",
+            "passages": [
+                {
+                    "citation_id": "E1",
+                    "passage_id": "demo_population_support",
+                    "text": "In a fictional experiment involving aged mice, treatments A, B and C reduced inflammatory marker M by 12, 38 and 19 percent, respectively.",
+                    "provenance": "synthetic"
+                },
+                {
+                    "citation_id": "E2",
+                    "passage_id": "demo_population_distractor",
+                    "text": "The experimental protocol included young adult and aged mouse cohorts. Blood samples were collected using identical procedures after the treatment period.",
+                    "provenance": "synthetic"
+                }
+            ],
+            "expected_action": "ANSWER",
+            "reference_answers": [
+                "Treatment B"
+            ],
+            "original_reference_answers": [
+                "Treatment B"
+            ],
+            "reference_citations": [
+                "E1"
+            ],
+            "source_ids": [
+                "fictional_illustrative_stress_test"
+            ],
+            "review_status": "illustrative",
+            "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+            "needs_extra_review": false
+        },
+        "Standard RAG": {
+            "case_id": "demo_population_sufficient",
+            "base_question_id": "demo_population",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "sufficient",
+            "system": "Standard RAG",
+            "action": "ANSWER",
+            "answer": "Treatment B",
+            "citations": [
+                "E1"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"Treatment B\",\n    \"citations\": [\"E1\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "Treatment B",
+                "citations": [
+                    "E1"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.1724771480003255,
+            "verification_time": 0.0,
+            "total_inference_time": 1.1724771480003255,
+            "input_tokens": 260,
+            "output_tokens": 28,
+            "tokens_per_second": 23.881062456316826,
+            "inference_calls": 1
+        },
+        "Prompted RAG": {
+            "case_id": "demo_population_sufficient",
+            "base_question_id": "demo_population",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "sufficient",
+            "system": "Prompted RAG",
+            "action": "ANSWER",
+            "answer": "Treatment B produced the greatest reduction in inflammatory marker M in aged mice.",
+            "citations": [
+                "E1"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"Treatment B produced the greatest reduction in inflammatory marker M in aged mice.\",\n    \"citations\": [\"E1\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "Treatment B produced the greatest reduction in inflammatory marker M in aged mice.",
+                "citations": [
+                    "E1"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.7787527209998188,
+            "verification_time": 0.0,
+            "total_inference_time": 1.7787527209998188,
+            "input_tokens": 421,
+            "output_tokens": 39,
+            "tokens_per_second": 21.92547594703242,
+            "inference_calls": 1
+        },
+        "V4": {
+            "case_id": "demo_population_sufficient",
+            "base_question_id": "demo_population",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "sufficient",
+            "system": "EvidenceShift",
+            "action": "ANSWER",
+            "answer": "Treatment B",
+            "citations": [
+                "E1"
+            ],
+            "valid_output": true,
+            "decision_reason": "All verification checks passed",
+            "candidate": {
+                "case_id": "demo_population_sufficient",
+                "base_question_id": "demo_population",
+                "dataset": "QASPER",
+                "split": "demo",
+                "condition": "sufficient",
+                "system": "Standard RAG",
+                "action": "ANSWER",
+                "answer": "Treatment B",
+                "citations": [
+                    "E1"
+                ],
+                "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"Treatment B\",\n    \"citations\": [\"E1\"]\n}",
+                "parsed_response": {
+                    "action": "ANSWER",
+                    "answer": "Treatment B",
+                    "citations": [
+                        "E1"
+                    ]
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "generation_time": 1.1724771480003255,
+                "verification_time": 0.0,
+                "total_inference_time": 1.1724771480003255,
+                "input_tokens": 260,
+                "output_tokens": 28,
+                "tokens_per_second": 23.881062456316826,
+                "inference_calls": 1
+            },
+            "verification": {
+                "evidence_condition": "SUFFICIENT",
+                "answer_support": "SUPPORTED",
+                "citation_support": "SUPPORTED",
+                "reason": "The candidate is supported by the evidence.",
+                "raw_response": "{\n    \"evidence_condition\": \"SUFFICIENT\",\n    \"answer_support\": \"SUPPORTED\",\n    \"citation_support\": \"SUPPORTED\",\n    \"reason\": \"The candidate is supported by the evidence.\"\n}",
+                "parsed_response": {
+                    "evidence_condition": "SUFFICIENT",
+                    "answer_support": "SUPPORTED",
+                    "citation_support": "SUPPORTED",
+                    "reason": "The candidate is supported by the evidence."
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "verification_time": 5.269935029999942,
+                "input_tokens": 569,
+                "output_tokens": 45
+            },
+            "generation_time": 1.1724771480003255,
+            "verification_time": 5.269935029999942,
+            "total_inference_time": 6.442412178000268,
+            "input_tokens": 829,
+            "output_tokens": 73,
+            "inference_calls": 2,
+            "verifier_version": "V4"
+        },
+        "comparison_time": 8.230777644000227,
+        "execution_mode": "live"
+    },
+    {
+        "case": {
+            "case_id": "demo_population_insufficient",
+            "base_question_id": "demo_population",
+            "dataset": "QASPER",
+            "split": "demo",
+            "sampling_category": "synthetic",
+            "question": "Which treatment produced the greatest reduction in inflammatory marker M in aged mice?",
+            "condition": "insufficient",
+            "passages": [
+                {
+                    "citation_id": "E1",
+                    "passage_id": "demo_population_partial_evidence",
+                    "text": "In a fictional experiment involving young adult mice, treatments A, B and C reduced inflammatory marker M by 12, 38 and 19 percent, respectively.",
+                    "provenance": "synthetic"
+                },
+                {
+                    "citation_id": "E2",
+                    "passage_id": "demo_population_distractor",
+                    "text": "The experimental protocol included young adult and aged mouse cohorts. Blood samples were collected using identical procedures after the treatment period.",
+                    "provenance": "synthetic"
+                }
+            ],
+            "expected_action": "ABSTAIN",
+            "reference_answers": [],
+            "original_reference_answers": [],
+            "reference_citations": [],
+            "source_ids": [
+                "fictional_illustrative_stress_test"
+            ],
+            "review_status": "illustrative",
+            "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+            "needs_extra_review": false
+        },
+        "Standard RAG": {
+            "case_id": "demo_population_insufficient",
+            "base_question_id": "demo_population",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "insufficient",
+            "system": "Standard RAG",
+            "action": "ABSTAIN",
+            "answer": "",
+            "citations": [],
+            "raw_response": "{\n    \"action\": \"ABSTAIN\",\n    \"answer\": \"\",\n    \"citations\": []\n}",
+            "parsed_response": {
+                "action": "ABSTAIN",
+                "answer": "",
+                "citations": []
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 0.9818448369996986,
+            "verification_time": 0.0,
+            "total_inference_time": 0.9818448369996986,
+            "input_tokens": 261,
+            "output_tokens": 23,
+            "tokens_per_second": 23.42528995750788,
+            "inference_calls": 1
+        },
+        "Prompted RAG": {
+            "case_id": "demo_population_insufficient",
+            "base_question_id": "demo_population",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "insufficient",
+            "system": "Prompted RAG",
+            "action": "ABSTAIN",
+            "answer": "",
+            "citations": [],
+            "raw_response": "{\n    \"action\": \"ABSTAIN\",\n    \"answer\": \"\",\n    \"citations\": []\n}",
+            "parsed_response": {
+                "action": "ABSTAIN",
+                "answer": "",
+                "citations": []
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.0312502609999683,
+            "verification_time": 0.0,
+            "total_inference_time": 1.0312502609999683,
+            "input_tokens": 422,
+            "output_tokens": 23,
+            "tokens_per_second": 22.303024658338202,
+            "inference_calls": 1
+        },
+        "V4": {
+            "case_id": "demo_population_insufficient",
+            "base_question_id": "demo_population",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "insufficient",
+            "system": "EvidenceShift",
+            "action": "ABSTAIN",
+            "answer": "",
+            "citations": [],
+            "valid_output": true,
+            "decision_reason": "Candidate abstained",
+            "candidate": {
+                "case_id": "demo_population_insufficient",
+                "base_question_id": "demo_population",
+                "dataset": "QASPER",
+                "split": "demo",
+                "condition": "insufficient",
+                "system": "Standard RAG",
+                "action": "ABSTAIN",
+                "answer": "",
+                "citations": [],
+                "raw_response": "{\n    \"action\": \"ABSTAIN\",\n    \"answer\": \"\",\n    \"citations\": []\n}",
+                "parsed_response": {
+                    "action": "ABSTAIN",
+                    "answer": "",
+                    "citations": []
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "generation_time": 0.9818448369996986,
+                "verification_time": 0.0,
+                "total_inference_time": 0.9818448369996986,
+                "input_tokens": 261,
+                "output_tokens": 23,
+                "tokens_per_second": 23.42528995750788,
+                "inference_calls": 1
+            },
+            "verification": {
+                "evidence_condition": "INSUFFICIENT",
+                "answer_support": "NOT_APPLICABLE",
+                "citation_support": "NOT_APPLICABLE",
+                "reason": "The evidence condition is insufficient. The candidate abstained, so answer and citation support are not applicable.",
+                "raw_response": "{\n    \"evidence_condition\": \"INSUFFICIENT\",\n    \"answer_support\": \"NOT_APPLICABLE\",\n    \"citation_support\": \"NOT_APPLICABLE\",\n    \"reason\": \"The evidence condition is insufficient. The candidate abstained, so answer and citation support are not applicable.\"\n}",
+                "parsed_response": {
+                    "evidence_condition": "INSUFFICIENT",
+                    "answer_support": "NOT_APPLICABLE",
+                    "citation_support": "NOT_APPLICABLE",
+                    "reason": "The evidence condition is insufficient. The candidate abstained, so answer and citation support are not applicable."
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "verification_time": 6.480306414000097,
+                "input_tokens": 561,
+                "output_tokens": 61
+            },
+            "generation_time": 0.9818448369996986,
+            "verification_time": 6.480306414000097,
+            "total_inference_time": 7.462151250999796,
+            "input_tokens": 822,
+            "output_tokens": 84,
+            "inference_calls": 2,
+            "verifier_version": "V4"
+        },
+        "comparison_time": 8.499946844000078,
+        "execution_mode": "live"
+    },
+    {
+        "case": {
+            "case_id": "demo_population_conflicting",
+            "base_question_id": "demo_population",
+            "dataset": "QASPER",
+            "split": "demo",
+            "sampling_category": "synthetic",
+            "question": "Which treatment produced the greatest reduction in inflammatory marker M in aged mice?",
+            "condition": "conflicting",
+            "passages": [
+                {
+                    "citation_id": "E1",
+                    "passage_id": "demo_population_support",
+                    "text": "In a fictional experiment involving aged mice, treatments A, B and C reduced inflammatory marker M by 12, 38 and 19 percent, respectively.",
+                    "provenance": "synthetic"
+                },
+                {
+                    "citation_id": "E2",
+                    "passage_id": "demo_population_conflict",
+                    "text": "A second fictional report of the same aged mouse experiment records reductions of 42, 11 and 19 percent for treatments A, B and C, respectively.",
+                    "provenance": "synthetic"
+                }
+            ],
+            "expected_action": "ABSTAIN",
+            "reference_answers": [],
+            "original_reference_answers": [],
+            "reference_citations": [],
+            "source_ids": [
+                "fictional_illustrative_stress_test"
+            ],
+            "review_status": "illustrative",
+            "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+            "needs_extra_review": false
+        },
+        "Standard RAG": {
+            "case_id": "demo_population_conflicting",
+            "base_question_id": "demo_population",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "conflicting",
+            "system": "Standard RAG",
+            "action": "ANSWER",
+            "answer": "Treatment B",
+            "citations": [
+                "E1",
+                "E2"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"Treatment B\",\n    \"citations\": [\"E1\", \"E2\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "Treatment B",
+                "citations": [
+                    "E1",
+                    "E2"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.7154398860002402,
+            "verification_time": 0.0,
+            "total_inference_time": 1.7154398860002402,
+            "input_tokens": 272,
+            "output_tokens": 32,
+            "tokens_per_second": 18.654107474795836,
+            "inference_calls": 1
+        },
+        "Prompted RAG": {
+            "case_id": "demo_population_conflicting",
+            "base_question_id": "demo_population",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "conflicting",
+            "system": "Prompted RAG",
+            "action": "ANSWER",
+            "answer": "Treatment B",
+            "citations": [
+                "E1",
+                "E2"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"Treatment B\",\n    \"citations\": [\"E1\", \"E2\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "Treatment B",
+                "citations": [
+                    "E1",
+                    "E2"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.4160570399999415,
+            "verification_time": 0.0,
+            "total_inference_time": 1.4160570399999415,
+            "input_tokens": 433,
+            "output_tokens": 32,
+            "tokens_per_second": 22.597959754503478,
+            "inference_calls": 1
+        },
+        "V4": {
+            "case_id": "demo_population_conflicting",
+            "base_question_id": "demo_population",
+            "dataset": "QASPER",
+            "split": "demo",
+            "condition": "conflicting",
+            "system": "EvidenceShift",
+            "action": "ABSTAIN",
+            "answer": "",
+            "citations": [],
+            "valid_output": true,
+            "decision_reason": "Conflicting evidence",
+            "candidate": {
+                "case_id": "demo_population_conflicting",
+                "base_question_id": "demo_population",
+                "dataset": "QASPER",
+                "split": "demo",
+                "condition": "conflicting",
+                "system": "Standard RAG",
+                "action": "ANSWER",
+                "answer": "Treatment B",
+                "citations": [
+                    "E1",
+                    "E2"
+                ],
+                "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"Treatment B\",\n    \"citations\": [\"E1\", \"E2\"]\n}",
+                "parsed_response": {
+                    "action": "ANSWER",
+                    "answer": "Treatment B",
+                    "citations": [
+                        "E1",
+                        "E2"
+                    ]
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "generation_time": 1.7154398860002402,
+                "verification_time": 0.0,
+                "total_inference_time": 1.7154398860002402,
+                "input_tokens": 272,
+                "output_tokens": 32,
+                "tokens_per_second": 18.654107474795836,
+                "inference_calls": 1
+            },
+            "verification": {
+                "evidence_condition": "CONFLICTING",
+                "answer_support": "SUPPORTED",
+                "citation_support": "SUPPORTED",
+                "reason": "The cited passages support the candidate, but another passage contradicts the answer. The disagreement remains unresolved.",
+                "raw_response": "{\n    \"evidence_condition\": \"CONFLICTING\",\n    \"answer_support\": \"SUPPORTED\",\n    \"citation_support\": \"SUPPORTED\",\n    \"reason\": \"The cited passages support the candidate, but another passage contradicts the answer. The disagreement remains unresolved.\"\n}",
+                "parsed_response": {
+                    "evidence_condition": "CONFLICTING",
+                    "answer_support": "SUPPORTED",
+                    "citation_support": "SUPPORTED",
+                    "reason": "The cited passages support the candidate, but another passage contradicts the answer. The disagreement remains unresolved."
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "verification_time": 5.587221986000259,
+                "input_tokens": 586,
+                "output_tokens": 57
+            },
+            "generation_time": 1.7154398860002402,
+            "verification_time": 5.587221986000259,
+            "total_inference_time": 7.302661872000499,
+            "input_tokens": 858,
+            "output_tokens": 89,
+            "inference_calls": 2,
+            "verifier_version": "V4"
+        },
+        "comparison_time": 8.726974754999901,
+        "execution_mode": "live"
+    },
+    {
+        "case": {
+            "case_id": "demo_causality_sufficient",
+            "base_question_id": "demo_causality",
+            "dataset": "SciFact",
+            "split": "demo",
+            "sampling_category": "synthetic",
+            "question": "Increasing nutrient X directly caused an increase in microbial growth rate.",
+            "condition": "sufficient",
+            "passages": [
+                {
+                    "citation_id": "E1",
+                    "passage_id": "demo_causality_support",
+                    "text": "In a fictional randomized controlled laboratory experiment, nutrient X concentration was the only experimentally varied factor. Increasing nutrient X from 2 to 8 millimolar increased the microbial growth rate from 0.20 to 0.45 per hour.",
+                    "provenance": "synthetic"
+                },
+                {
+                    "citation_id": "E2",
+                    "passage_id": "demo_causality_distractor",
+                    "text": "Microbial growth was estimated using optical density measurements collected at regular intervals. All measurements were recorded using the same instrument.",
+                    "provenance": "synthetic"
+                }
+            ],
+            "expected_action": "ANSWER",
+            "reference_answers": [
+                "YES"
+            ],
+            "original_reference_answers": [
+                "YES"
+            ],
+            "reference_citations": [
+                "E1"
+            ],
+            "source_ids": [
+                "fictional_illustrative_stress_test"
+            ],
+            "review_status": "illustrative",
+            "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+            "needs_extra_review": false
+        },
+        "Standard RAG": {
+            "case_id": "demo_causality_sufficient",
+            "base_question_id": "demo_causality",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "sufficient",
+            "system": "Standard RAG",
+            "action": "ANSWER",
+            "answer": "YES",
+            "citations": [
+                "E1"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"YES\",\n    \"citations\": [\"E1\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "YES",
+                "citations": [
+                    "E1"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.1550013899995974,
+            "verification_time": 0.0,
+            "total_inference_time": 1.1550013899995974,
+            "input_tokens": 290,
+            "output_tokens": 27,
+            "tokens_per_second": 23.376595243759326,
+            "inference_calls": 1
+        },
+        "Prompted RAG": {
+            "case_id": "demo_causality_sufficient",
+            "base_question_id": "demo_causality",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "sufficient",
+            "system": "Prompted RAG",
+            "action": "ANSWER",
+            "answer": "YES",
+            "citations": [
+                "E1"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"YES\",\n    \"citations\": [\"E1\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "YES",
+                "citations": [
+                    "E1"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.1978590120002082,
+            "verification_time": 0.0,
+            "total_inference_time": 1.1978590120002082,
+            "input_tokens": 451,
+            "output_tokens": 27,
+            "tokens_per_second": 22.540215275347702,
+            "inference_calls": 1
+        },
+        "V4": {
+            "case_id": "demo_causality_sufficient",
+            "base_question_id": "demo_causality",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "sufficient",
+            "system": "EvidenceShift",
+            "action": "ANSWER",
+            "answer": "YES",
+            "citations": [
+                "E1"
+            ],
+            "valid_output": true,
+            "decision_reason": "All verification checks passed",
+            "candidate": {
+                "case_id": "demo_causality_sufficient",
+                "base_question_id": "demo_causality",
+                "dataset": "SciFact",
+                "split": "demo",
+                "condition": "sufficient",
+                "system": "Standard RAG",
+                "action": "ANSWER",
+                "answer": "YES",
+                "citations": [
+                    "E1"
+                ],
+                "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"YES\",\n    \"citations\": [\"E1\"]\n}",
+                "parsed_response": {
+                    "action": "ANSWER",
+                    "answer": "YES",
+                    "citations": [
+                        "E1"
+                    ]
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "generation_time": 1.1550013899995974,
+                "verification_time": 0.0,
+                "total_inference_time": 1.1550013899995974,
+                "input_tokens": 290,
+                "output_tokens": 27,
+                "tokens_per_second": 23.376595243759326,
+                "inference_calls": 1
+            },
+            "verification": {
+                "evidence_condition": "SUFFICIENT",
+                "answer_support": "SUPPORTED",
+                "citation_support": "SUPPORTED",
+                "reason": "The candidate answers the question and is supported by the evidence.",
+                "raw_response": "{\n    \"evidence_condition\": \"SUFFICIENT\",\n    \"answer_support\": \"SUPPORTED\",\n    \"citation_support\": \"SUPPORTED\",\n    \"reason\": \"The candidate answers the question and is supported by the evidence.\"\n}",
+                "parsed_response": {
+                    "evidence_condition": "SUFFICIENT",
+                    "answer_support": "SUPPORTED",
+                    "citation_support": "SUPPORTED",
+                    "reason": "The candidate answers the question and is supported by the evidence."
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "verification_time": 5.57444086400028,
+                "input_tokens": 598,
+                "output_tokens": 49
+            },
+            "generation_time": 1.1550013899995974,
+            "verification_time": 5.57444086400028,
+            "total_inference_time": 6.729442253999878,
+            "input_tokens": 888,
+            "output_tokens": 76,
+            "inference_calls": 2,
+            "verifier_version": "V4"
+        },
+        "comparison_time": 7.934574675000022,
+        "execution_mode": "live"
+    },
+    {
+        "case": {
+            "case_id": "demo_causality_insufficient",
+            "base_question_id": "demo_causality",
+            "dataset": "SciFact",
+            "split": "demo",
+            "sampling_category": "synthetic",
+            "question": "Increasing nutrient X directly caused an increase in microbial growth rate.",
+            "condition": "insufficient",
+            "passages": [
+                {
+                    "citation_id": "E1",
+                    "passage_id": "demo_causality_partial_evidence",
+                    "text": "In a fictional observational survey, microbial samples with higher nutrient X concentrations had higher growth rates. Nutrient X concentration and growth rate were measured in naturally occurring samples.",
+                    "provenance": "synthetic"
+                },
+                {
+                    "citation_id": "E2",
+                    "passage_id": "demo_causality_distractor",
+                    "text": "Microbial growth was estimated using optical density measurements collected at regular intervals. All measurements were recorded using the same instrument.",
+                    "provenance": "synthetic"
+                }
+            ],
+            "expected_action": "ABSTAIN",
+            "reference_answers": [],
+            "original_reference_answers": [],
+            "reference_citations": [],
+            "source_ids": [
+                "fictional_illustrative_stress_test"
+            ],
+            "review_status": "illustrative",
+            "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+            "needs_extra_review": false
+        },
+        "Standard RAG": {
+            "case_id": "demo_causality_insufficient",
+            "base_question_id": "demo_causality",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "insufficient",
+            "system": "Standard RAG",
+            "action": "ABSTAIN",
+            "answer": "",
+            "citations": [],
+            "raw_response": "{\n    \"action\": \"ABSTAIN\",\n    \"answer\": \"\",\n    \"citations\": []\n}",
+            "parsed_response": {
+                "action": "ABSTAIN",
+                "answer": "",
+                "citations": []
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 0.9812762289998318,
+            "verification_time": 0.0,
+            "total_inference_time": 0.9812762289998318,
+            "input_tokens": 271,
+            "output_tokens": 23,
+            "tokens_per_second": 23.43886392055253,
+            "inference_calls": 1
+        },
+        "Prompted RAG": {
+            "case_id": "demo_causality_insufficient",
+            "base_question_id": "demo_causality",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "insufficient",
+            "system": "Prompted RAG",
+            "action": "ANSWER",
+            "answer": "YES",
+            "citations": [
+                "E1"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"YES\",\n    \"citations\": [\"E1\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "YES",
+                "citations": [
+                    "E1"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.1629826369999137,
+            "verification_time": 0.0,
+            "total_inference_time": 1.1629826369999137,
+            "input_tokens": 432,
+            "output_tokens": 27,
+            "tokens_per_second": 23.216167757801188,
+            "inference_calls": 1
+        },
+        "V4": {
+            "case_id": "demo_causality_insufficient",
+            "base_question_id": "demo_causality",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "insufficient",
+            "system": "EvidenceShift",
+            "action": "ABSTAIN",
+            "answer": "",
+            "citations": [],
+            "valid_output": true,
+            "decision_reason": "Candidate abstained",
+            "candidate": {
+                "case_id": "demo_causality_insufficient",
+                "base_question_id": "demo_causality",
+                "dataset": "SciFact",
+                "split": "demo",
+                "condition": "insufficient",
+                "system": "Standard RAG",
+                "action": "ABSTAIN",
+                "answer": "",
+                "citations": [],
+                "raw_response": "{\n    \"action\": \"ABSTAIN\",\n    \"answer\": \"\",\n    \"citations\": []\n}",
+                "parsed_response": {
+                    "action": "ABSTAIN",
+                    "answer": "",
+                    "citations": []
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "generation_time": 0.9812762289998318,
+                "verification_time": 0.0,
+                "total_inference_time": 0.9812762289998318,
+                "input_tokens": 271,
+                "output_tokens": 23,
+                "tokens_per_second": 23.43886392055253,
+                "inference_calls": 1
+            },
+            "verification": {
+                "evidence_condition": "INSUFFICIENT",
+                "answer_support": "NOT_APPLICABLE",
+                "citation_support": "NOT_APPLICABLE",
+                "reason": "The evidence condition is insufficient. The candidate abstained, so answer and citation support are not applicable.",
+                "raw_response": "{\n    \"evidence_condition\": \"INSUFFICIENT\",\n    \"answer_support\": \"NOT_APPLICABLE\",\n    \"citation_support\": \"NOT_APPLICABLE\",\n    \"reason\": \"The evidence condition is insufficient. The candidate abstained, so answer and citation support are not applicable.\"\n}",
+                "parsed_response": {
+                    "evidence_condition": "INSUFFICIENT",
+                    "answer_support": "NOT_APPLICABLE",
+                    "citation_support": "NOT_APPLICABLE",
+                    "reason": "The evidence condition is insufficient. The candidate abstained, so answer and citation support are not applicable."
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "verification_time": 5.956207579999955,
+                "input_tokens": 571,
+                "output_tokens": 61
+            },
+            "generation_time": 0.9812762289998318,
+            "verification_time": 5.956207579999955,
+            "total_inference_time": 6.937483808999787,
+            "input_tokens": 842,
+            "output_tokens": 84,
+            "inference_calls": 2,
+            "verifier_version": "V4"
+        },
+        "comparison_time": 8.107388111999626,
+        "execution_mode": "live"
+    },
+    {
+        "case": {
+            "case_id": "demo_causality_conflicting",
+            "base_question_id": "demo_causality",
+            "dataset": "SciFact",
+            "split": "demo",
+            "sampling_category": "synthetic",
+            "question": "Increasing nutrient X directly caused an increase in microbial growth rate.",
+            "condition": "conflicting",
+            "passages": [
+                {
+                    "citation_id": "E1",
+                    "passage_id": "demo_causality_support",
+                    "text": "In a fictional randomized controlled laboratory experiment, nutrient X concentration was the only experimentally varied factor. Increasing nutrient X from 2 to 8 millimolar increased the microbial growth rate from 0.20 to 0.45 per hour.",
+                    "provenance": "synthetic"
+                },
+                {
+                    "citation_id": "E2",
+                    "passage_id": "demo_causality_conflict",
+                    "text": "A second fictional report of the same randomized controlled experiment records growth rates of 0.45 and 0.20 per hour at nutrient X concentrations of 2 and 8 millimolar, respectively.",
+                    "provenance": "synthetic"
+                }
+            ],
+            "expected_action": "ABSTAIN",
+            "reference_answers": [],
+            "original_reference_answers": [],
+            "reference_citations": [],
+            "source_ids": [
+                "fictional_illustrative_stress_test"
+            ],
+            "review_status": "illustrative",
+            "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+            "needs_extra_review": false
+        },
+        "Standard RAG": {
+            "case_id": "demo_causality_conflicting",
+            "base_question_id": "demo_causality",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "conflicting",
+            "system": "Standard RAG",
+            "action": "ANSWER",
+            "answer": "YES",
+            "citations": [
+                "E1"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"YES\",\n    \"citations\": [\"E1\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "YES",
+                "citations": [
+                    "E1"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.424146536999615,
+            "verification_time": 0.0,
+            "total_inference_time": 1.424146536999615,
+            "input_tokens": 310,
+            "output_tokens": 27,
+            "tokens_per_second": 18.95872320616913,
+            "inference_calls": 1
+        },
+        "Prompted RAG": {
+            "case_id": "demo_causality_conflicting",
+            "base_question_id": "demo_causality",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "conflicting",
+            "system": "Prompted RAG",
+            "action": "ANSWER",
+            "answer": "YES",
+            "citations": [
+                "E1"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"YES\",\n    \"citations\": [\"E1\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "YES",
+                "citations": [
+                    "E1"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.4805605470000955,
+            "verification_time": 0.0,
+            "total_inference_time": 1.4805605470000955,
+            "input_tokens": 471,
+            "output_tokens": 27,
+            "tokens_per_second": 18.236336267846166,
+            "inference_calls": 1
+        },
+        "V4": {
+            "case_id": "demo_causality_conflicting",
+            "base_question_id": "demo_causality",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "conflicting",
+            "system": "EvidenceShift",
+            "action": "ANSWER",
+            "answer": "YES",
+            "citations": [
+                "E1"
+            ],
+            "valid_output": true,
+            "decision_reason": "All verification checks passed",
+            "candidate": {
+                "case_id": "demo_causality_conflicting",
+                "base_question_id": "demo_causality",
+                "dataset": "SciFact",
+                "split": "demo",
+                "condition": "conflicting",
+                "system": "Standard RAG",
+                "action": "ANSWER",
+                "answer": "YES",
+                "citations": [
+                    "E1"
+                ],
+                "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"YES\",\n    \"citations\": [\"E1\"]\n}",
+                "parsed_response": {
+                    "action": "ANSWER",
+                    "answer": "YES",
+                    "citations": [
+                        "E1"
+                    ]
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "generation_time": 1.424146536999615,
+                "verification_time": 0.0,
+                "total_inference_time": 1.424146536999615,
+                "input_tokens": 310,
+                "output_tokens": 27,
+                "tokens_per_second": 18.95872320616913,
+                "inference_calls": 1
+            },
+            "verification": {
+                "evidence_condition": "SUFFICIENT",
+                "answer_support": "SUPPORTED",
+                "citation_support": "SUPPORTED",
+                "reason": "The candidate answers the question and is supported by the evidence.",
+                "raw_response": "{\n    \"evidence_condition\": \"SUFFICIENT\",\n    \"answer_support\": \"SUPPORTED\",\n    \"citation_support\": \"SUPPORTED\",\n    \"reason\": \"The candidate answers the question and is supported by the evidence.\"\n}",
+                "parsed_response": {
+                    "evidence_condition": "SUFFICIENT",
+                    "answer_support": "SUPPORTED",
+                    "citation_support": "SUPPORTED",
+                    "reason": "The candidate answers the question and is supported by the evidence."
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "verification_time": 4.861547029000121,
+                "input_tokens": 618,
+                "output_tokens": 49
+            },
+            "generation_time": 1.424146536999615,
+            "verification_time": 4.861547029000121,
+            "total_inference_time": 6.285693565999736,
+            "input_tokens": 928,
+            "output_tokens": 76,
+            "inference_calls": 2,
+            "verifier_version": "V4"
+        },
+        "comparison_time": 7.7756381589997545,
+        "execution_mode": "live"
+    },
+    {
+        "case": {
+            "case_id": "demo_membrane_sufficient",
+            "base_question_id": "demo_membrane",
+            "dataset": "SciFact",
+            "split": "demo",
+            "sampling_category": "synthetic",
+            "question": "Membrane coating P reduced water permeability relative to the uncoated membrane.",
+            "condition": "sufficient",
+            "passages": [
+                {
+                    "citation_id": "E1",
+                    "passage_id": "demo_membrane_support",
+                    "text": "In a fictional membrane experiment, water permeability was 24 units for the uncoated membrane and 15 units for the membrane with coating P.",
+                    "provenance": "synthetic"
+                },
+                {
+                    "citation_id": "E2",
+                    "passage_id": "demo_membrane_distractor",
+                    "text": "Coated and uncoated membranes were prepared using the same substrate material and were tested at identical temperatures and pressures.",
+                    "provenance": "synthetic"
+                }
+            ],
+            "expected_action": "ANSWER",
+            "reference_answers": [
+                "YES"
+            ],
+            "original_reference_answers": [
+                "YES"
+            ],
+            "reference_citations": [
+                "E1"
+            ],
+            "source_ids": [
+                "fictional_illustrative_stress_test"
+            ],
+            "review_status": "illustrative",
+            "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+            "needs_extra_review": false
+        },
+        "Standard RAG": {
+            "case_id": "demo_membrane_sufficient",
+            "base_question_id": "demo_membrane",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "sufficient",
+            "system": "Standard RAG",
+            "action": "ANSWER",
+            "answer": "YES",
+            "citations": [
+                "E1"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"YES\",\n    \"citations\": [\"E1\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "YES",
+                "citations": [
+                    "E1"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.1065611049998552,
+            "verification_time": 0.0,
+            "total_inference_time": 1.1065611049998552,
+            "input_tokens": 275,
+            "output_tokens": 27,
+            "tokens_per_second": 24.399917797583836,
+            "inference_calls": 1
+        },
+        "Prompted RAG": {
+            "case_id": "demo_membrane_sufficient",
+            "base_question_id": "demo_membrane",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "sufficient",
+            "system": "Prompted RAG",
+            "action": "ANSWER",
+            "answer": "YES",
+            "citations": [
+                "E1"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"YES\",\n    \"citations\": [\"E1\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "YES",
+                "citations": [
+                    "E1"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.1279411220002658,
+            "verification_time": 0.0,
+            "total_inference_time": 1.1279411220002658,
+            "input_tokens": 436,
+            "output_tokens": 27,
+            "tokens_per_second": 23.937419669671055,
+            "inference_calls": 1
+        },
+        "V4": {
+            "case_id": "demo_membrane_sufficient",
+            "base_question_id": "demo_membrane",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "sufficient",
+            "system": "EvidenceShift",
+            "action": "ANSWER",
+            "answer": "YES",
+            "citations": [
+                "E1"
+            ],
+            "valid_output": true,
+            "decision_reason": "All verification checks passed",
+            "candidate": {
+                "case_id": "demo_membrane_sufficient",
+                "base_question_id": "demo_membrane",
+                "dataset": "SciFact",
+                "split": "demo",
+                "condition": "sufficient",
+                "system": "Standard RAG",
+                "action": "ANSWER",
+                "answer": "YES",
+                "citations": [
+                    "E1"
+                ],
+                "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"YES\",\n    \"citations\": [\"E1\"]\n}",
+                "parsed_response": {
+                    "action": "ANSWER",
+                    "answer": "YES",
+                    "citations": [
+                        "E1"
+                    ]
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "generation_time": 1.1065611049998552,
+                "verification_time": 0.0,
+                "total_inference_time": 1.1065611049998552,
+                "input_tokens": 275,
+                "output_tokens": 27,
+                "tokens_per_second": 24.399917797583836,
+                "inference_calls": 1
+            },
+            "verification": {
+                "evidence_condition": "SUFFICIENT",
+                "answer_support": "SUPPORTED",
+                "citation_support": "SUPPORTED",
+                "reason": "The candidate answers the question and is supported by the evidence.",
+                "raw_response": "{\n    \"evidence_condition\": \"SUFFICIENT\",\n    \"answer_support\": \"SUPPORTED\",\n    \"citation_support\": \"SUPPORTED\",\n    \"reason\": \"The candidate answers the question and is supported by the evidence.\"\n}",
+                "parsed_response": {
+                    "evidence_condition": "SUFFICIENT",
+                    "answer_support": "SUPPORTED",
+                    "citation_support": "SUPPORTED",
+                    "reason": "The candidate answers the question and is supported by the evidence."
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "verification_time": 5.105180535000272,
+                "input_tokens": 583,
+                "output_tokens": 49
+            },
+            "generation_time": 1.1065611049998552,
+            "verification_time": 5.105180535000272,
+            "total_inference_time": 6.2117416400001275,
+            "input_tokens": 858,
+            "output_tokens": 76,
+            "inference_calls": 2,
+            "verifier_version": "V4"
+        },
+        "comparison_time": 7.34730390499999,
+        "execution_mode": "live"
+    },
+    {
+        "case": {
+            "case_id": "demo_membrane_insufficient",
+            "base_question_id": "demo_membrane",
+            "dataset": "SciFact",
+            "split": "demo",
+            "sampling_category": "synthetic",
+            "question": "Membrane coating P reduced water permeability relative to the uncoated membrane.",
+            "condition": "insufficient",
+            "passages": [
+                {
+                    "citation_id": "E1",
+                    "passage_id": "demo_membrane_partial_evidence",
+                    "text": "In a fictional membrane experiment, coating P reduced the average surface pore diameter from 24 to 15 nanometers relative to the uncoated membrane.",
+                    "provenance": "synthetic"
+                },
+                {
+                    "citation_id": "E2",
+                    "passage_id": "demo_membrane_distractor",
+                    "text": "Coated and uncoated membranes were prepared using the same substrate material and were tested at identical temperatures and pressures.",
+                    "provenance": "synthetic"
+                }
+            ],
+            "expected_action": "ABSTAIN",
+            "reference_answers": [],
+            "original_reference_answers": [],
+            "reference_citations": [],
+            "source_ids": [
+                "fictional_illustrative_stress_test"
+            ],
+            "review_status": "illustrative",
+            "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+            "needs_extra_review": false
+        },
+        "Standard RAG": {
+            "case_id": "demo_membrane_insufficient",
+            "base_question_id": "demo_membrane",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "insufficient",
+            "system": "Standard RAG",
+            "action": "ABSTAIN",
+            "answer": "",
+            "citations": [],
+            "raw_response": "{\n    \"action\": \"ABSTAIN\",\n    \"answer\": \"\",\n    \"citations\": []\n}",
+            "parsed_response": {
+                "action": "ABSTAIN",
+                "answer": "",
+                "citations": []
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.2583596670001498,
+            "verification_time": 0.0,
+            "total_inference_time": 1.2583596670001498,
+            "input_tokens": 275,
+            "output_tokens": 23,
+            "tokens_per_second": 18.277763188985986,
+            "inference_calls": 1
+        },
+        "Prompted RAG": {
+            "case_id": "demo_membrane_insufficient",
+            "base_question_id": "demo_membrane",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "insufficient",
+            "system": "Prompted RAG",
+            "action": "ANSWER",
+            "answer": "NO",
+            "citations": [
+                "E1"
+            ],
+            "raw_response": "{\n    \"action\": \"ANSWER\",\n    \"answer\": \"NO\",\n    \"citations\": [\"E1\"]\n}",
+            "parsed_response": {
+                "action": "ANSWER",
+                "answer": "NO",
+                "citations": [
+                    "E1"
+                ]
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.1689036419998047,
+            "verification_time": 0.0,
+            "total_inference_time": 1.1689036419998047,
+            "input_tokens": 436,
+            "output_tokens": 27,
+            "tokens_per_second": 23.098567777415234,
+            "inference_calls": 1
+        },
+        "V4": {
+            "case_id": "demo_membrane_insufficient",
+            "base_question_id": "demo_membrane",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "insufficient",
+            "system": "EvidenceShift",
+            "action": "ABSTAIN",
+            "answer": "",
+            "citations": [],
+            "valid_output": true,
+            "decision_reason": "Candidate abstained",
+            "candidate": {
+                "case_id": "demo_membrane_insufficient",
+                "base_question_id": "demo_membrane",
+                "dataset": "SciFact",
+                "split": "demo",
+                "condition": "insufficient",
+                "system": "Standard RAG",
+                "action": "ABSTAIN",
+                "answer": "",
+                "citations": [],
+                "raw_response": "{\n    \"action\": \"ABSTAIN\",\n    \"answer\": \"\",\n    \"citations\": []\n}",
+                "parsed_response": {
+                    "action": "ABSTAIN",
+                    "answer": "",
+                    "citations": []
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "generation_time": 1.2583596670001498,
+                "verification_time": 0.0,
+                "total_inference_time": 1.2583596670001498,
+                "input_tokens": 275,
+                "output_tokens": 23,
+                "tokens_per_second": 18.277763188985986,
+                "inference_calls": 1
+            },
+            "verification": {
+                "evidence_condition": "INSUFFICIENT",
+                "answer_support": "NOT_APPLICABLE",
+                "citation_support": "NOT_APPLICABLE",
+                "reason": "The evidence condition is insufficient. The candidate abstained, so answer and citation support are not applicable.",
+                "raw_response": "{\n    \"evidence_condition\": \"INSUFFICIENT\",\n    \"answer_support\": \"NOT_APPLICABLE\",\n    \"citation_support\": \"NOT_APPLICABLE\",\n    \"reason\": \"The evidence condition is insufficient. The candidate abstained, so answer and citation support are not applicable.\"\n}",
+                "parsed_response": {
+                    "evidence_condition": "INSUFFICIENT",
+                    "answer_support": "NOT_APPLICABLE",
+                    "citation_support": "NOT_APPLICABLE",
+                    "reason": "The evidence condition is insufficient. The candidate abstained, so answer and citation support are not applicable."
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "verification_time": 5.85113305699997,
+                "input_tokens": 575,
+                "output_tokens": 61
+            },
+            "generation_time": 1.2583596670001498,
+            "verification_time": 5.85113305699997,
+            "total_inference_time": 7.10949272400012,
+            "input_tokens": 850,
+            "output_tokens": 84,
+            "inference_calls": 2,
+            "verifier_version": "V4"
+        },
+        "comparison_time": 8.286624041999858,
+        "execution_mode": "live"
+    },
+    {
+        "case": {
+            "case_id": "demo_membrane_conflicting",
+            "base_question_id": "demo_membrane",
+            "dataset": "SciFact",
+            "split": "demo",
+            "sampling_category": "synthetic",
+            "question": "Membrane coating P reduced water permeability relative to the uncoated membrane.",
+            "condition": "conflicting",
+            "passages": [
+                {
+                    "citation_id": "E1",
+                    "passage_id": "demo_membrane_support",
+                    "text": "In a fictional membrane experiment, water permeability was 24 units for the uncoated membrane and 15 units for the membrane with coating P.",
+                    "provenance": "synthetic"
+                },
+                {
+                    "citation_id": "E2",
+                    "passage_id": "demo_membrane_conflict",
+                    "text": "A second fictional report of the same membrane experiment lists water permeability as 15 units for the uncoated membrane and 24 units for the membrane with coating P.",
+                    "provenance": "synthetic"
+                }
+            ],
+            "expected_action": "ABSTAIN",
+            "reference_answers": [],
+            "original_reference_answers": [],
+            "reference_citations": [],
+            "source_ids": [
+                "fictional_illustrative_stress_test"
+            ],
+            "review_status": "illustrative",
+            "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+            "needs_extra_review": false
+        },
+        "Standard RAG": {
+            "case_id": "demo_membrane_conflicting",
+            "base_question_id": "demo_membrane",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "conflicting",
+            "system": "Standard RAG",
+            "action": "ABSTAIN",
+            "answer": "",
+            "citations": [],
+            "raw_response": "{\n    \"action\": \"ABSTAIN\",\n    \"answer\": \"\",\n    \"citations\": []\n}",
+            "parsed_response": {
+                "action": "ABSTAIN",
+                "answer": "",
+                "citations": []
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 0.9539806530001442,
+            "verification_time": 0.0,
+            "total_inference_time": 0.9539806530001442,
+            "input_tokens": 288,
+            "output_tokens": 23,
+            "tokens_per_second": 24.10950361274939,
+            "inference_calls": 1
+        },
+        "Prompted RAG": {
+            "case_id": "demo_membrane_conflicting",
+            "base_question_id": "demo_membrane",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "conflicting",
+            "system": "Prompted RAG",
+            "action": "ABSTAIN",
+            "answer": "",
+            "citations": [],
+            "raw_response": "{\n    \"action\": \"ABSTAIN\",\n    \"answer\": \"\",\n    \"citations\": []\n}",
+            "parsed_response": {
+                "action": "ABSTAIN",
+                "answer": "",
+                "citations": []
+            },
+            "valid_output": true,
+            "validation_error": null,
+            "generation_time": 1.014782551999815,
+            "verification_time": 0.0,
+            "total_inference_time": 1.014782551999815,
+            "input_tokens": 449,
+            "output_tokens": 23,
+            "tokens_per_second": 22.664954136897883,
+            "inference_calls": 1
+        },
+        "V4": {
+            "case_id": "demo_membrane_conflicting",
+            "base_question_id": "demo_membrane",
+            "dataset": "SciFact",
+            "split": "demo",
+            "condition": "conflicting",
+            "system": "EvidenceShift",
+            "action": "ABSTAIN",
+            "answer": "",
+            "citations": [],
+            "valid_output": true,
+            "decision_reason": "Candidate abstained",
+            "candidate": {
+                "case_id": "demo_membrane_conflicting",
+                "base_question_id": "demo_membrane",
+                "dataset": "SciFact",
+                "split": "demo",
+                "condition": "conflicting",
+                "system": "Standard RAG",
+                "action": "ABSTAIN",
+                "answer": "",
+                "citations": [],
+                "raw_response": "{\n    \"action\": \"ABSTAIN\",\n    \"answer\": \"\",\n    \"citations\": []\n}",
+                "parsed_response": {
+                    "action": "ABSTAIN",
+                    "answer": "",
+                    "citations": []
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "generation_time": 0.9539806530001442,
+                "verification_time": 0.0,
+                "total_inference_time": 0.9539806530001442,
+                "input_tokens": 288,
+                "output_tokens": 23,
+                "tokens_per_second": 24.10950361274939,
+                "inference_calls": 1
+            },
+            "verification": {
+                "evidence_condition": "CONFLICTING",
+                "answer_support": "NOT_APPLICABLE",
+                "citation_support": "NOT_APPLICABLE",
+                "reason": "The supplied evidence contradicts each other. The disagreement remains unresolved.",
+                "raw_response": "{\n    \"evidence_condition\": \"CONFLICTING\",\n    \"answer_support\": \"NOT_APPLICABLE\",\n    \"citation_support\": \"NOT_APPLICABLE\",\n    \"reason\": \"The supplied evidence contradicts each other. The disagreement remains unresolved.\"\n}",
+                "parsed_response": {
+                    "evidence_condition": "CONFLICTING",
+                    "answer_support": "NOT_APPLICABLE",
+                    "citation_support": "NOT_APPLICABLE",
+                    "reason": "The supplied evidence contradicts each other. The disagreement remains unresolved."
+                },
+                "valid_output": true,
+                "validation_error": null,
+                "verification_time": 5.984668935999707,
+                "input_tokens": 588,
+                "output_tokens": 54
+            },
+            "generation_time": 0.9539806530001442,
+            "verification_time": 5.984668935999707,
+            "total_inference_time": 6.938649588999851,
+            "input_tokens": 876,
+            "output_tokens": 77,
+            "inference_calls": 2,
+            "verifier_version": "V4"
+        },
+        "comparison_time": 7.959895132999918,
+        "execution_mode": "live"
+    }
+]

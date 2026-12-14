@@ -1,0 +1,4 @@
+System,Total cases,Valid outputs,Correct actions,Action accuracy (%),Inappropriate answers,Sufficient abstentions,Invalid outputs,Mean latency (s)
+Standard RAG,12,12,9,75.0,3,0,0,1.3093
+Prompted RAG,12,12,6,50.0,6,0,0,1.3036
+V4,12,12,10,83.33,2,0,0,6.8714

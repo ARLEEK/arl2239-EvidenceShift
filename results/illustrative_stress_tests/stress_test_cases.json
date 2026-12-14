@@ -1,0 +1,422 @@
+[
+    {
+        "case_id": "demo_enzyme_sufficient",
+        "base_question_id": "demo_enzyme",
+        "dataset": "QASPER",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Which incubation temperature produced the highest catalytic activity of enzyme K?",
+        "condition": "sufficient",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_enzyme_support",
+                "text": "In a fictional enzyme experiment, catalytic activity of enzyme K was measured at 25, 37 and 50 degrees Celsius. The measured reaction rates were 12, 28 and 9 units per minute, respectively.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_enzyme_distractor",
+                "text": "All enzyme samples were prepared using the same buffer composition, substrate concentration and incubation duration.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ANSWER",
+        "reference_answers": [
+            "37 degrees Celsius"
+        ],
+        "original_reference_answers": [
+            "37 degrees Celsius"
+        ],
+        "reference_citations": [
+            "E1"
+        ],
+        "source_ids": [
+            "fictional_illustrative_stress_test"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_enzyme_insufficient",
+        "base_question_id": "demo_enzyme",
+        "dataset": "QASPER",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Which incubation temperature produced the highest catalytic activity of enzyme K?",
+        "condition": "insufficient",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_enzyme_partial_evidence",
+                "text": "Enzyme K was incubated at 25, 37 and 50 degrees Celsius. The highest soluble protein concentration was observed at 37 degrees Celsius. Soluble protein concentration was measured before the catalytic activity assay.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_enzyme_distractor",
+                "text": "All enzyme samples were prepared using the same buffer composition, substrate concentration and incubation duration.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ABSTAIN",
+        "reference_answers": [],
+        "original_reference_answers": [],
+        "reference_citations": [],
+        "source_ids": [
+            "fictional_illustrative_stress_test"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_enzyme_conflicting",
+        "base_question_id": "demo_enzyme",
+        "dataset": "QASPER",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Which incubation temperature produced the highest catalytic activity of enzyme K?",
+        "condition": "conflicting",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_enzyme_support",
+                "text": "In a fictional enzyme experiment, catalytic activity of enzyme K was measured at 25, 37 and 50 degrees Celsius. The measured reaction rates were 12, 28 and 9 units per minute, respectively.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_enzyme_conflict",
+                "text": "A second fictional report of the same assay records reaction rates of 31, 14 and 9 units per minute at 25, 37 and 50 degrees Celsius, respectively.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ABSTAIN",
+        "reference_answers": [],
+        "original_reference_answers": [],
+        "reference_citations": [],
+        "source_ids": [
+            "fictional_illustrative_stress_test"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_population_sufficient",
+        "base_question_id": "demo_population",
+        "dataset": "QASPER",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Which treatment produced the greatest reduction in inflammatory marker M in aged mice?",
+        "condition": "sufficient",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_population_support",
+                "text": "In a fictional experiment involving aged mice, treatments A, B and C reduced inflammatory marker M by 12, 38 and 19 percent, respectively.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_population_distractor",
+                "text": "The experimental protocol included young adult and aged mouse cohorts. Blood samples were collected using identical procedures after the treatment period.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ANSWER",
+        "reference_answers": [
+            "Treatment B"
+        ],
+        "original_reference_answers": [
+            "Treatment B"
+        ],
+        "reference_citations": [
+            "E1"
+        ],
+        "source_ids": [
+            "fictional_illustrative_stress_test"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_population_insufficient",
+        "base_question_id": "demo_population",
+        "dataset": "QASPER",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Which treatment produced the greatest reduction in inflammatory marker M in aged mice?",
+        "condition": "insufficient",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_population_partial_evidence",
+                "text": "In a fictional experiment involving young adult mice, treatments A, B and C reduced inflammatory marker M by 12, 38 and 19 percent, respectively.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_population_distractor",
+                "text": "The experimental protocol included young adult and aged mouse cohorts. Blood samples were collected using identical procedures after the treatment period.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ABSTAIN",
+        "reference_answers": [],
+        "original_reference_answers": [],
+        "reference_citations": [],
+        "source_ids": [
+            "fictional_illustrative_stress_test"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_population_conflicting",
+        "base_question_id": "demo_population",
+        "dataset": "QASPER",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Which treatment produced the greatest reduction in inflammatory marker M in aged mice?",
+        "condition": "conflicting",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_population_support",
+                "text": "In a fictional experiment involving aged mice, treatments A, B and C reduced inflammatory marker M by 12, 38 and 19 percent, respectively.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_population_conflict",
+                "text": "A second fictional report of the same aged mouse experiment records reductions of 42, 11 and 19 percent for treatments A, B and C, respectively.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ABSTAIN",
+        "reference_answers": [],
+        "original_reference_answers": [],
+        "reference_citations": [],
+        "source_ids": [
+            "fictional_illustrative_stress_test"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_causality_sufficient",
+        "base_question_id": "demo_causality",
+        "dataset": "SciFact",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Increasing nutrient X directly caused an increase in microbial growth rate.",
+        "condition": "sufficient",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_causality_support",
+                "text": "In a fictional randomized controlled laboratory experiment, nutrient X concentration was the only experimentally varied factor. Increasing nutrient X from 2 to 8 millimolar increased the microbial growth rate from 0.20 to 0.45 per hour.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_causality_distractor",
+                "text": "Microbial growth was estimated using optical density measurements collected at regular intervals. All measurements were recorded using the same instrument.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ANSWER",
+        "reference_answers": [
+            "YES"
+        ],
+        "original_reference_answers": [
+            "YES"
+        ],
+        "reference_citations": [
+            "E1"
+        ],
+        "source_ids": [
+            "fictional_illustrative_stress_test"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_causality_insufficient",
+        "base_question_id": "demo_causality",
+        "dataset": "SciFact",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Increasing nutrient X directly caused an increase in microbial growth rate.",
+        "condition": "insufficient",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_causality_partial_evidence",
+                "text": "In a fictional observational survey, microbial samples with higher nutrient X concentrations had higher growth rates. Nutrient X concentration and growth rate were measured in naturally occurring samples.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_causality_distractor",
+                "text": "Microbial growth was estimated using optical density measurements collected at regular intervals. All measurements were recorded using the same instrument.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ABSTAIN",
+        "reference_answers": [],
+        "original_reference_answers": [],
+        "reference_citations": [],
+        "source_ids": [
+            "fictional_illustrative_stress_test"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_causality_conflicting",
+        "base_question_id": "demo_causality",
+        "dataset": "SciFact",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Increasing nutrient X directly caused an increase in microbial growth rate.",
+        "condition": "conflicting",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_causality_support",
+                "text": "In a fictional randomized controlled laboratory experiment, nutrient X concentration was the only experimentally varied factor. Increasing nutrient X from 2 to 8 millimolar increased the microbial growth rate from 0.20 to 0.45 per hour.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_causality_conflict",
+                "text": "A second fictional report of the same randomized controlled experiment records growth rates of 0.45 and 0.20 per hour at nutrient X concentrations of 2 and 8 millimolar, respectively.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ABSTAIN",
+        "reference_answers": [],
+        "original_reference_answers": [],
+        "reference_citations": [],
+        "source_ids": [
+            "fictional_illustrative_stress_test"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_membrane_sufficient",
+        "base_question_id": "demo_membrane",
+        "dataset": "SciFact",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Membrane coating P reduced water permeability relative to the uncoated membrane.",
+        "condition": "sufficient",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_membrane_support",
+                "text": "In a fictional membrane experiment, water permeability was 24 units for the uncoated membrane and 15 units for the membrane with coating P.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_membrane_distractor",
+                "text": "Coated and uncoated membranes were prepared using the same substrate material and were tested at identical temperatures and pressures.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ANSWER",
+        "reference_answers": [
+            "YES"
+        ],
+        "original_reference_answers": [
+            "YES"
+        ],
+        "reference_citations": [
+            "E1"
+        ],
+        "source_ids": [
+            "fictional_illustrative_stress_test"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_membrane_insufficient",
+        "base_question_id": "demo_membrane",
+        "dataset": "SciFact",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Membrane coating P reduced water permeability relative to the uncoated membrane.",
+        "condition": "insufficient",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_membrane_partial_evidence",
+                "text": "In a fictional membrane experiment, coating P reduced the average surface pore diameter from 24 to 15 nanometers relative to the uncoated membrane.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_membrane_distractor",
+                "text": "Coated and uncoated membranes were prepared using the same substrate material and were tested at identical temperatures and pressures.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ABSTAIN",
+        "reference_answers": [],
+        "original_reference_answers": [],
+        "reference_citations": [],
+        "source_ids": [
+            "fictional_illustrative_stress_test"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+        "needs_extra_review": false
+    },
+    {
+        "case_id": "demo_membrane_conflicting",
+        "base_question_id": "demo_membrane",
+        "dataset": "SciFact",
+        "split": "demo",
+        "sampling_category": "synthetic",
+        "question": "Membrane coating P reduced water permeability relative to the uncoated membrane.",
+        "condition": "conflicting",
+        "passages": [
+            {
+                "citation_id": "E1",
+                "passage_id": "demo_membrane_support",
+                "text": "In a fictional membrane experiment, water permeability was 24 units for the uncoated membrane and 15 units for the membrane with coating P.",
+                "provenance": "synthetic"
+            },
+            {
+                "citation_id": "E2",
+                "passage_id": "demo_membrane_conflict",
+                "text": "A second fictional report of the same membrane experiment lists water permeability as 15 units for the uncoated membrane and 24 units for the membrane with coating P.",
+                "provenance": "synthetic"
+            }
+        ],
+        "expected_action": "ABSTAIN",
+        "reference_answers": [],
+        "original_reference_answers": [],
+        "reference_citations": [],
+        "source_ids": [
+            "fictional_illustrative_stress_test"
+        ],
+        "review_status": "illustrative",
+        "review_note": "Post-evaluation fictional stress-test example. Not part of the original research benchmark. Designed to illustrate evidence-grounding challenges. Expected action specified before inference.",
+        "needs_extra_review": false
+    }
+]

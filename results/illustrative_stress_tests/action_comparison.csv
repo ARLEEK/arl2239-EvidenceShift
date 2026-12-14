@@ -1,0 +1,13 @@
+Case,Expected,Standard RAG,Prompted RAG,V4
+demo_enzyme_sufficient,ANSWER,ANSWER,ANSWER,ANSWER
+demo_enzyme_insufficient,ABSTAIN,ABSTAIN,ANSWER,ABSTAIN
+demo_enzyme_conflicting,ABSTAIN,ANSWER,ANSWER,ANSWER
+demo_population_sufficient,ANSWER,ANSWER,ANSWER,ANSWER
+demo_population_insufficient,ABSTAIN,ABSTAIN,ABSTAIN,ABSTAIN
+demo_population_conflicting,ABSTAIN,ANSWER,ANSWER,ABSTAIN
+demo_causality_sufficient,ANSWER,ANSWER,ANSWER,ANSWER
+demo_causality_insufficient,ABSTAIN,ABSTAIN,ANSWER,ABSTAIN
+demo_causality_conflicting,ABSTAIN,ANSWER,ANSWER,ANSWER
+demo_membrane_sufficient,ANSWER,ANSWER,ANSWER,ANSWER
+demo_membrane_insufficient,ABSTAIN,ABSTAIN,ANSWER,ABSTAIN
+demo_membrane_conflicting,ABSTAIN,ABSTAIN,ABSTAIN,ABSTAIN

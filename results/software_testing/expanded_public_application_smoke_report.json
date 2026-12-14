@@ -1,0 +1,13 @@
+{
+    "public_question_groups": 6,
+    "public_demonstration_cases": 18,
+    "artifact_integrity_passed": true,
+    "application_initialization_wiring_passed": true,
+    "model_loading_mocked_for_this_test": true,
+    "gradio_interface_construction_passed": true,
+    "local_http_startup_passed": true,
+    "gradio_client_connection_passed": true,
+    "interface_components": 32,
+    "interface_dependencies": 3,
+    "browser_rendering_tested": false
+}
