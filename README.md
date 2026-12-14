@@ -97,6 +97,21 @@ python -m experiments.analyze_matched_coverage
 
 No GPU or model downloads are required for these commands.
 
+CPU numerical reproduction was independently verified
+on macOS ARM64 with Python 3.12.4.
+
+### CPU software testing
+
+The analysis requirements alone do not install all
+dependencies needed for the unit tests and Gradio
+application smoke test.
+
+Follow the additional CPU testing installation instructions
+in [Installation tutorial](docs/TUTORIAL.md).
+
+A CUDA GPU is not required for mocked software tests.
+Actual live inference requires a compatible GPU.
+
 ### GPU application
 
 Install CUDA-compatible PyTorch using the instructions at:
@@ -111,6 +126,9 @@ python -m pip check
 ~~~
 
 The recorded GPU environment uses a Tesla T4.
+
+The recorded GPU environment uses Python 3.13.18,
+PyTorch 2.14.1+cu130 and 14.56 GiB of GPU memory.
 
 See [GPU environment](docs/tested_gpu_environment.json).
 
@@ -208,6 +226,47 @@ and verifies local HTTP startup.
 Actual GPU sample inference was tested separately using
 already-loaded models and checksum-identical shared source.
 
+### Independent public release verification
+
+Verification date: December 13, 2026 (New York local date).
+
+Tested implementation commit: `a69403f`.
+
+The public repository was independently cloned into a
+fresh macOS virtual environment and a separate Colab
+GPU runtime without mounting Google Drive.
+
+
+| Independent verification | Result |
+|---|---|
+| Public GitHub clone | Passed |
+| Clean macOS ARM64 environment | Passed |
+| Python version | 3.12.4 |
+| Numerical reproduction | 27/27 checks passed |
+| Statistical reproduction | 20/20 checks passed |
+| Annotation mapping | 82/82 records verified |
+| Analysis notebook execution | Passed |
+| Software unit tests | 19/19 passed |
+| Mocked Gradio HTTP startup | Passed |
+| Gradio client connectivity | Passed |
+| Final dependency compatibility | No broken requirements |
+| Repository integrity | Clean working directory |
+| Fresh Colab T4 environment | Verified |
+| Independent Colab GitHub clone | Passed |
+
+
+The independent macOS installation revealed missing
+PyTorch and Transformers dependencies when attempting
+software tests after an analysis-only installation.
+
+Both issues were resolved without source code changes.
+
+See [Software testing](docs/TESTING.md) and
+[Troubleshooting](docs/TROUBLESHOOTING.md) for details.
+
+The mocked application test does not establish successful
+live model inference.
+
 ## Documentation
 
 - [Installation tutorial](docs/TUTORIAL.md)
@@ -226,9 +285,11 @@ already-loaded models and checksum-identical shared source.
 - Public numerical artifacts cannot support independent
   semantic re-adjudication.
 - Exact upstream model revisions were not pinned.
-- Isolated clean installation, fresh public GPU CLI startup,
-  live public Gradio prediction endpoint and browser rendering
-  have not been independently verified.
+- Clean CPU installation, numerical reproduction and mocked
+  application testing were independently verified on macOS.
+- Fresh GPU dependency installation, public GPU CLI inference,
+  live public Gradio prediction and browser rendering remain
+  pending independent verification.
 - The full 90-case GPU evaluation has not been rerun from
   the public release.
 

@@ -49,6 +49,107 @@ python -m pip install -r requirements.txt
 
 Avoid upgrading unrelated packages unnecessarily.
 
+### Observed error: missing torch
+
+~~~text
+ModuleNotFoundError: No module named 'torch'
+~~~
+
+This occurred during independent macOS testing when
+unit tests were executed after installing only the
+numerical analysis requirements.
+
+Resolution:
+
+~~~bash
+python -m pip install torch==2.14.1
+python -m unittest discover -s tests -v
+~~~
+
+All 19 unit tests passed after installing PyTorch.
+
+### Observed error: missing transformers
+
+~~~text
+ModuleNotFoundError: No module named 'transformers'
+~~~
+
+This occurred during the initial Gradio smoke test.
+
+Mocking model initialization does not eliminate the
+application's model-related import dependencies.
+
+The analysis requirements alone are insufficient for
+software unit tests and application smoke testing.
+
+### CPU unit testing
+
+After installing requirements-analysis.txt, install
+PyTorch in the same virtual environment:
+
+~~~bash
+python -m pip install torch==2.14.1
+python -m unittest discover -s tests -v
+~~~
+
+Expected: all 19 unit tests pass.
+
+### CPU application smoke testing
+
+After installing the analysis and unit testing
+dependencies, install Gradio:
+
+~~~bash
+python -m pip install gradio==6.33.0
+~~~
+
+Install the model-related import dependencies:
+
+~~~bash
+python -m pip install transformers==5.24.1 accelerate==1.16.0 peft==0.22.0 sentence-transformers==5.7.0 safetensors==0.8.0 huggingface-hub==1.33.0
+~~~
+
+Verify dependency compatibility and run the smoke test:
+
+~~~bash
+python -m pip check
+python -m tests.smoke_test_app
+~~~
+
+Expected: successful public question loading, application
+initialization, HTTP startup, Gradio client connectivity
+and server shutdown.
+
+These package versions were installed successfully
+during independent macOS ARM64 testing with Python 3.12.4.
+The instructions reflect the observed installation sequence.
+
+CUDA and BitsAndBytes are not required for these mocked
+software tests. Actual live model inference requires
+the GPU application environment.
+
+The mocked application smoke test passed after installing
+these dependencies. No source code changes were required.
+
+### Incorrect Python environment
+
+Check the active interpreter and package installer:
+
+~~~bash
+which python
+python --version
+python -m pip --version
+~~~
+
+Activate the project environment on macOS or Linux:
+
+~~~bash
+source .venv/bin/activate
+~~~
+
+Avoid mixing an unrelated virtual environment with
+the project environment.
+
 ## 3. Dependency conflicts
 
 Inspect the current environment:
@@ -90,6 +191,16 @@ If CUDA is unavailable:
 In Colab, select a GPU runtime.
 
 CPU numerical analysis remains available without CUDA.
+
+CPU software unit tests and mocked Gradio testing also
+work without CUDA when the required dependencies are
+installed.
+
+On Apple Silicon, MPS availability does not establish
+compatibility with the CUDA-based quantized verifier.
+
+Use a compatible NVIDIA GPU or Colab GPU runtime for
+actual live inference.
 
 ## 5. BitsAndBytes or quantization errors
 
@@ -258,7 +369,25 @@ creates a separate output directory.
 
 Do not report incomplete evaluations as complete runs.
 
-## 16. Report an issue
+## 16. Non-fatal warnings observed during testing
+
+The independent macOS smoke test reported:
+
+~~~text
+NOTE: Redirects are currently not supported in MacOs.
+~~~
+
+This PyTorch multiprocessing warning did not prevent
+successful application initialization or HTTP testing.
+
+Independent Jupyter notebook execution also reported
+a local TCP encryption warning. Notebook execution
+completed successfully.
+
+Evaluate warnings together with the process exit status
+and actual test results.
+
+## 17. Report an issue
 
 When reporting an execution problem, include:
 

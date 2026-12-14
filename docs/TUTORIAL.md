@@ -12,6 +12,23 @@ providers may charge for compute usage.
 
 The tested GPU was a Tesla T4.
 
+Recorded environments:
+
+| Workflow | Python | Platform |
+|---|---|---|
+| Independent CPU analysis and testing | 3.12.4 | macOS ARM64 |
+| Recorded GPU inference | 3.13.18 | Linux x86_64, Tesla T4 |
+
+The tested T4 provides 14.56 GiB of device memory.
+
+Choose the installation pathway appropriate to your goal:
+
+- CPU numerical analysis.
+- CPU software testing.
+- CUDA GPU application and live inference.
+
+Only the final pathway requires CUDA.
+
 ## Step 1: Clone
 
 ~~~bash
@@ -37,7 +54,58 @@ python -m experiments.analyze_results --results-dir results/public_numerical_dat
 python -m experiments.analyze_matched_coverage
 ~~~
 
-Expected: successful numerical and statistical verification.
+
+Expected: 27/27 numerical checks and 20/20 statistical
+checks pass, including verification of 82 annotation records.
+
+The analysis requirements alone are insufficient for
+software unit tests and application smoke testing.
+
+### CPU unit testing
+
+After installing requirements-analysis.txt, install
+PyTorch in the same virtual environment:
+
+~~~bash
+python -m pip install torch==2.14.1
+python -m unittest discover -s tests -v
+~~~
+
+Expected: all 19 unit tests pass.
+
+### CPU application smoke testing
+
+After installing the analysis and unit testing
+dependencies, install Gradio:
+
+~~~bash
+python -m pip install gradio==6.33.0
+~~~
+
+Install the model-related import dependencies:
+
+~~~bash
+python -m pip install transformers==5.24.1 accelerate==1.16.0 peft==0.22.0 sentence-transformers==5.7.0 safetensors==0.8.0 huggingface-hub==1.33.0
+~~~
+
+Verify dependency compatibility and run the smoke test:
+
+~~~bash
+python -m pip check
+python -m tests.smoke_test_app
+~~~
+
+Expected: successful public question loading, application
+initialization, HTTP startup, Gradio client connectivity
+and server shutdown.
+
+These package versions were installed successfully
+during independent macOS ARM64 testing with Python 3.12.4.
+The instructions reflect the observed installation sequence.
+
+CUDA and BitsAndBytes are not required for these mocked
+software tests. Actual live model inference requires
+the GPU application environment.
 
 ## Step 4: GPU dependencies
 
@@ -52,6 +120,42 @@ python -c "import torch; print(torch.cuda.is_available())"
 ~~~
 
 Expected CUDA availability: True.
+
+### Google Colab setup
+
+Create a fresh Colab notebook and select a T4 GPU runtime.
+
+Clone the public repository and install its requirements:
+
+~~~python
+!git clone https://github.com/ARLEEK/arl2239-EvidenceShift.git
+%cd /content/arl2239-EvidenceShift
+!python -m pip install -r requirements.txt
+!python -m pip check
+~~~
+
+Verify the GPU environment:
+
+~~~python
+import torch
+
+print(torch.__version__)
+print(torch.cuda.is_available())
+
+if torch.cuda.is_available():
+
+    print(torch.cuda.get_device_name(0))
+~~~
+
+Resolve any CUDA or dependency errors before attempting
+live inference.
+
+The public demonstration does not require Google Drive
+or the original scientific benchmark.
+
+A fresh Colab clone and GPU availability were independently
+verified. Fresh GPU dependency installation and live
+inference remain pending independent verification.
 
 ## Step 5: Launch the demonstration
 
@@ -101,7 +205,24 @@ Open notebooks/05_Results_and_Analysis.ipynb.
 
 Run the cells in order.
 
+For non-interactive notebook execution, an alternative is:
+
+~~~bash
+python -m jupyter nbconvert --to notebook --execute notebooks/05_Results_and_Analysis.ipynb --output /tmp/EvidenceShift_Verified_Analysis.ipynb --ExecutePreprocessor.kernel_name=python3 --ExecutePreprocessor.timeout=600
+~~~
+
+This command was independently verified on macOS.
+
+It writes a separate executed notebook without replacing
+the original notebook.
+
 ## Step 9: Software tests
+
+Before running these commands, install the CPU software
+testing dependencies in Step 3 or complete the GPU
+application installation in Step 4.
+
+The analysis-only requirements are insufficient.
 
 ~~~bash
 python -m unittest discover -s tests -v
@@ -137,6 +258,10 @@ See TROUBLESHOOTING.md for additional guidance.
 Public question loading, local HTTP startup, live sample
 inference and numerical reproduction were tested.
 
-Fresh public GPU CLI startup, live public Gradio prediction
-endpoint, browser rendering and isolated clean installation
-were not independently verified.
+Independent clean macOS installation, numerical analysis,
+statistical analysis, notebook execution, all 19 unit tests
+and the mocked Gradio smoke test passed.
+
+Fresh GPU installation, public GPU CLI inference, live
+Gradio prediction and browser rendering remain pending
+independent verification.
