@@ -54,34 +54,26 @@ EVIDENCE_CONDITIONS = [
 ]
 
 question_lookup = {}
-
 question_choices = []
-
 default_question = None
-
 experiment_configuration = None
-
 model_state = None
 
 
 def calculate_file_checksum(file_path):
 
     """Calculate a SHA-256 fingerprint without loading the entire file."""
-
     checksum = hashlib.sha256()
 
     with open(file_path, "rb") as file:
-
         while True:
 
             file_chunk = file.read(1024 * 1024)
 
             if not file_chunk:
-
                 break
 
             checksum.update(file_chunk)
-
     return checksum.hexdigest()
 
 
@@ -92,7 +84,6 @@ def verify_artifact_integrity(configuration):
     )
 
     if not adapter_path.is_file():
-
         raise FileNotFoundError(
             f"Missing trained adapter: {adapter_path}"
         )
@@ -100,23 +91,19 @@ def verify_artifact_integrity(configuration):
     if calculate_file_checksum(adapter_path) != (
         configuration["adapter_sha256"]
     ):
-
         raise RuntimeError(
             "Trained adapter checksum mismatch."
         )
 
     if not BENCHMARK_PATH.is_file():
-
         raise FileNotFoundError(
             f"Missing input data: {BENCHMARK_PATH}"
         )
 
     if DEMO_MODE == "benchmark":
-
         if calculate_file_checksum(BENCHMARK_PATH) != (
             configuration["benchmark_sha256"]
         ):
-
             raise RuntimeError(
                 "Frozen benchmark checksum mismatch."
             )
@@ -131,15 +118,12 @@ def load_demo_questions():
         "r",
         encoding="utf-8"
     ) as file:
-
         benchmark_cases = json.load(file)
 
     grouped_questions = {}
 
     for case in benchmark_cases:
-
         if case["split"] != ("demo" if DEMO_MODE == "public" else "evaluation"):
-
             continue
 
         question_key = (
@@ -149,21 +133,16 @@ def load_demo_questions():
         )
 
         if question_key not in grouped_questions:
-
             grouped_questions[question_key] = {}
 
         condition = case["condition"].lower()
-
         if condition in grouped_questions[question_key]:
-
             raise ValueError(
                 f"Duplicate evidence condition: {question_key}"
             )
 
         grouped_questions[question_key][condition] = case
-
     available_questions = []
-
     required_conditions = {
         "sufficient",
         "insufficient",
@@ -171,7 +150,6 @@ def load_demo_questions():
     }
 
     for question_key, question_cases in grouped_questions.items():
-
         if set(question_cases.keys()) != required_conditions:
 
             raise ValueError(
@@ -179,39 +157,33 @@ def load_demo_questions():
             )
 
         sufficient_case = question_cases["sufficient"]
-
         question_label = (
             sufficient_case["dataset"]
             + " | "
             + sufficient_case["question"]
         )
-
         available_questions.append(
             (question_label, question_key)
         )
 
     available_questions.sort()
-
     if not available_questions:
-
         raise ValueError(
             "No complete held-out questions were found."
         )
 
     selected_question = available_questions[0][1]
 
-    # Prefer the illustrative QASPER question used in the live demo,
+    # prefer the illustrative QASPER question used in the live demo,
     # when it is available in the frozen benchmark.
 
     for question_label, question_key in available_questions:
-
         if (
             "Which model do they use for end-to-end speech recognition?"
             in question_label
         ):
 
             selected_question = question_key
-
             break
 
     return (
@@ -219,7 +191,6 @@ def load_demo_questions():
         available_questions,
         selected_question
     )
-
 
 def initialize_application():
 
@@ -234,7 +205,6 @@ def initialize_application():
     experiment_configuration = (
         load_experiment_configuration()
     )
-
     verify_artifact_integrity(
         experiment_configuration
     )
@@ -267,12 +237,10 @@ def initialize_application():
 
 
 def get_selected_case(question_key, condition):
-
     return question_lookup[question_key][condition.lower()]
 
 
 def display_evidence(question_key, condition):
-
     case = get_selected_case(
         question_key,
         condition
@@ -287,11 +255,8 @@ def display_evidence(question_key, condition):
 
 
     for passage in case["passages"]:
-
         citation_id = passage["citation_id"]
-
         passage_text = passage["text"]
-
         provenance = passage.get(
             "provenance",
             "Not specified"
@@ -303,50 +268,37 @@ def display_evidence(question_key, condition):
             "---\n\n"
         )
 
-
     return evidence_text
 
 
 def format_system_result(result):
 
     action = result["action"]
-
     answer = result["answer"]
-
     citations = result["citations"]
-
     valid_output = result["valid_output"]
-
     inference_time = result["total_inference_time"]
 
 
     if not valid_output:
-
         decision_text = "INVALID OUTPUT"
-
         answer_text = (
             "The model did not produce a valid structured response."
         )
 
     elif action == "ANSWER":
-
         decision_text = "ANSWER"
-
         answer_text = answer
 
     else:
-
         decision_text = "ABSTAIN"
-
         answer_text = (
             "The system declined to provide an answer."
         )
 
 
     citation_text = ", ".join(citations)
-
     if not citation_text:
-
         citation_text = "None"
 
 
@@ -360,17 +312,11 @@ def format_system_result(result):
 
 
 def format_verification_result(result):
-
     verification = result["verification"]
-
     predicted_condition = verification["evidence_condition"]
-
     answer_support = verification["answer_support"]
-
     citation_support = verification["citation_support"]
-
     verification_reason = verification["reason"]
-
     decision_reason = result["decision_reason"]
 
 
@@ -389,18 +335,12 @@ def format_verification_result(result):
 
 
 def format_reference_result(case):
-
     reference_answers = case["reference_answers"]
-
     reference_citations = case["reference_citations"]
 
-
     answer_text = ", ".join(reference_answers)
-
     citation_text = ", ".join(reference_citations)
-
     if not citation_text:
-
         citation_text = "None"
 
 
@@ -936,7 +876,6 @@ to observe how each system responds.
 
 
             with gr.Column():
-
                 gr.Markdown("### EvidenceShift V4")
 
                 gr.Markdown(
@@ -947,12 +886,10 @@ to observe how each system responds.
                     "Awaiting live inference."
                 )
 
-
         gr.Markdown("---")
 
 
         with gr.Row():
-
             with gr.Column():
 
                 verification_display = gr.Markdown(
@@ -971,31 +908,31 @@ to observe how each system responds.
             open=False
         ):
 
-            gr.Markdown(
-                """
-The interface uses held-out scientific questions from SciFact
-and QASPER.
-
-- **Sufficient:** supporting scientific evidence is available.
-- **Insufficient:** essential supporting information is missing.
-- **Conflicting:** supporting evidence and controlled synthetic
-  counterevidence are supplied together.
-
-All three systems receive identical questions and evidence.
-
-EvidenceShift V4 verifies the exact candidate produced by
-Standard RAG. It does not generate a replacement answer.
-
-The original frozen inference and decision policies are preserved.
-
-All displayed system predictions are generated live.
-Previously measured results are used only to identify
-illustrative presentation examples.
-
-The benchmark provides controlled evidence directly.
-Open-corpus retrieval is not executed in this demonstration.
-            """
-            )
+        gr.Markdown(
+        """
+        The interface uses held-out scientific questions from SciFact
+        and QASPER.
+        
+        - **Sufficient:** supporting scientific evidence is available.
+        - **Insufficient:** essential supporting information is missing.
+        - **Conflicting:** supporting evidence and controlled synthetic
+          counterevidence are supplied together.
+        
+        All three systems receive identical questions and evidence.
+        
+        EvidenceShift V4 verifies the exact candidate produced by
+        Standard RAG. It does not generate a replacement answer.
+        
+        The original frozen inference and decision policies are preserved.
+        
+        All displayed system predictions are generated live.
+        Previously measured results are used only to identify
+        illustrative presentation examples.
+        
+        The benchmark provides controlled evidence directly.
+        Open-corpus retrieval is not executed in this demonstration.
+        """
+        )
 
 
         selection_outputs = [
@@ -1049,7 +986,6 @@ Open-corpus retrieval is not executed in this demonstration.
 
 
 def main():
-
     """Launch the standalone EvidenceShift application."""
     global DEMO_MODE, BENCHMARK_PATH
 
@@ -1084,15 +1020,12 @@ def main():
     )
 
     arguments = argument_parser.parse_args()
-
     DEMO_MODE = arguments.mode
 
     if DEMO_MODE == "benchmark":
-
         BENCHMARK_PATH = ORIGINAL_BENCHMARK_PATH
 
     else:
-
         BENCHMARK_PATH = PUBLIC_SAMPLE_INPUTS_PATH
 
     print("EvidenceShift execution mode:", DEMO_MODE)
@@ -1100,7 +1033,6 @@ def main():
 
 
     initialize_application()
-
     application = build_interface()
 
     application.queue(
@@ -1116,5 +1048,4 @@ def main():
 
 
 if __name__ == "__main__":
-
     main()
