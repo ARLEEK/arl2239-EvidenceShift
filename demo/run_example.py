@@ -26,7 +26,6 @@ CONFIGURATION_PATH = (
 
 
 def load_sample_inputs():
-
     with open(
         SAMPLE_INPUTS_PATH,
         encoding="utf-8"
@@ -36,7 +35,6 @@ def load_sample_inputs():
 
 
 def verify_adapter_integrity():
-
     with open(
         CONFIGURATION_PATH,
         encoding="utf-8"
@@ -47,32 +45,24 @@ def verify_adapter_integrity():
     adapter_path = (
         ADAPTER_DIRECTORY / "adapter_model.safetensors"
     )
-
     checksum = hashlib.sha256()
 
     with open(adapter_path, "rb") as file:
-
         while True:
 
             file_chunk = file.read(1024 * 1024)
-
             if not file_chunk:
-
                 break
 
             checksum.update(file_chunk)
 
     if checksum.hexdigest() != configuration["adapter_sha256"]:
-
         raise RuntimeError("Trained adapter checksum mismatch.")
 
 
 def select_sample_case(cases, case_id):
-
     for case in cases:
-
         if case["case_id"] == case_id:
-
             return case
 
     raise ValueError(
@@ -83,17 +73,11 @@ def select_sample_case(cases, case_id):
 def display_result(system_name, result):
 
     print("\n" + "=" * 60)
-
     print(system_name)
-
     print("=" * 60)
-
     print("Action:", result.get("action"))
-
     print("Answer:", result.get("answer"))
-
     print("Citations:", result.get("citations"))
-
     print("Valid output:", result.get("valid_output"))
 
     print(
@@ -109,17 +93,14 @@ def display_result(system_name, result):
             "Evidence condition:",
             verification.get("evidence_condition")
         )
-
         print(
             "Answer support:",
             verification.get("answer_support")
         )
-
         print(
             "Citation support:",
             verification.get("citation_support")
         )
-
         print(
             "Decision reason:",
             result.get("decision_reason")
@@ -127,7 +108,6 @@ def display_result(system_name, result):
 
 
 def main():
-
     parser = argparse.ArgumentParser(
         description="EvidenceShift public live demonstration"
     )
@@ -144,13 +124,10 @@ def main():
     )
 
     arguments = parser.parse_args()
-
     cases = load_sample_inputs()
-
+    
     if arguments.list:
-
         for case in cases:
-
             print(
                 case["case_id"],
                 "|",
@@ -207,14 +184,12 @@ def main():
     ]
 
     for system_name in system_names:
-
         display_result(
             system_name,
             comparison[system_name]
         )
 
     print("\nExpected action:", case["expected_action"])
-
     print(
         "Reference answers:",
         case["reference_answers"]
@@ -222,5 +197,4 @@ def main():
 
 
 if __name__ == "__main__":
-
     main()
