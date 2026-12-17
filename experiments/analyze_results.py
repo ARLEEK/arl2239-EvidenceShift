@@ -17,7 +17,6 @@ import pandas as pd
 
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parents[1]
-
 ORIGINAL_RESULTS_DIRECTORY = (
     PROJECT_DIRECTORY
     / "results"
@@ -42,150 +41,92 @@ EVIDENCE_CONDITIONS = [
     "conflicting"
 ]
 
-
-# ========================================================
 # Artifact loading
-# ========================================================
-
 def load_json(file_path):
-
-    with open(
-        file_path,
-        "r",
-        encoding="utf-8"
-    ) as file:
-
+    with open(file_path, "r", encoding="utf-8") as file:
         return json.load(file)
 
 
 def safe_divide(numerator, denominator):
-
     if denominator == 0:
-
         return np.nan
 
     return numerator / denominator
 
 
-# ========================================================
 # Reconstruct per-case evaluation records
-# ========================================================
 
 def build_evaluation_records(cases, system_predictions):
 
     case_lookup = {}
 
     for case in cases:
-
         case_id = case["case_id"]
-
         if case_id in case_lookup:
-
-            raise ValueError(
-                f"Duplicate benchmark case: {case_id}"
-            )
+            raise ValueError(f"Duplicate benchmark case: {case_id}" )
 
         case_lookup[case_id] = case
-
     expected_case_ids = set(case_lookup)
 
     if set(system_predictions) != set(SYSTEM_NAMES):
-
-        raise ValueError(
-            "Unexpected experimental systems."
-        )
+        raise ValueError("Unexpected experimental systems.")
 
     for system_name in SYSTEM_NAMES:
-
         if set(system_predictions[system_name]) != (
             expected_case_ids
         ):
 
-            raise ValueError(
-                f"Incomplete predictions: {system_name}"
-            )
+            raise ValueError(f"Incomplete predictions: {system_name}")
 
     evaluation_records = []
 
     for system_name in SYSTEM_NAMES:
-
         for case_id, case in case_lookup.items():
 
-            prediction = system_predictions[
-                system_name
-            ][case_id]
+            prediction = system_predictions[system_name][case_id]
 
             if prediction["case_id"] != case_id:
-
                 raise ValueError(
                     f"Prediction case ID mismatch: {case_id}"
                 )
 
             if system_name == "V4":
-
-                standard_candidate = system_predictions[
-                    "Standard RAG"
-                ][case_id]
+                standard_candidate = system_predictions["Standard RAG" ][case_id]
 
                 if prediction["candidate"] != (
                     standard_candidate
                 ):
-
                     raise ValueError(
                         f"Shared candidate mismatch: {case_id}"
                     )
 
             final_action = prediction["action"]
-
             valid_output = prediction["valid_output"]
 
             if not isinstance(valid_output, bool):
-
                 raise ValueError(
                     f"Invalid validity field: {case_id}"
                 )
 
             expected_action = case["expected_action"]
+            answered = (valid_output and final_action == "ANSWER")
+            abstained = (valid_output and final_action == "ABSTAIN")
 
-            answered = (
-                valid_output
-                and final_action == "ANSWER"
-            )
-
-            abstained = (
-                valid_output
-                and final_action == "ABSTAIN"
-            )
-
-            action_correct = (
-                valid_output
-                and final_action == expected_action
-            )
-
-            inappropriate_answer = (
-                answered
-                and expected_action == "ABSTAIN"
-            )
+            action_correct = (valid_output and final_action == expected_action)
+            inappropriate_answer = (answered and expected_action == "ABSTAIN")
 
             predicted_condition = None
-
             condition_correct = None
 
             if system_name == "V4":
-
-                verification = prediction.get(
-                    "verification"
-                )
+                verification = prediction.get("verification")
 
                 if isinstance(verification, dict):
-
                     predicted_condition = verification.get(
                         "evidence_condition"
                     )
 
-                normalized_condition = str(
-                    predicted_condition
-                ).strip().lower()
+                normalized_condition = str(predicted_condition).strip().lower()
 
                 condition_correct = (
                     normalized_condition
@@ -223,10 +164,7 @@ def build_evaluation_records(cases, system_predictions):
     return pd.DataFrame(evaluation_records)
 
 
-# ========================================================
 # Action and computational metrics
-# ========================================================
-
 def calculate_system_metrics(records):
 
     total_cases = len(records)
@@ -267,10 +205,7 @@ def calculate_system_metrics(records):
 
     binary_balanced_accuracy = np.nan
 
-    if (
-        len(sufficient_cases) > 0
-        and len(unanswerable_cases) > 0
-    ):
+    if (len(sufficient_cases) > 0 and len(unanswerable_cases) > 0):
 
         original_action_metrics = (
             calculate_action_metrics(records)
@@ -285,16 +220,11 @@ def calculate_system_metrics(records):
     condition_accuracy = np.nan
 
     if records["system"].iloc[0] == "V4":
-
         condition_accuracy = (
             records["condition_correct"].mean()
         )
 
-    inappropriate_answers = int(
-        records[
-            "answer_on_unanswerable_case"
-        ].sum()
-    )
+    inappropriate_answers = int(records["answer_on_unanswerable_case" ].sum())
 
     return {
         "cases": total_cases,
@@ -360,14 +290,10 @@ def calculate_system_metrics(records):
     }
 
 
-# ========================================================
 # Overall and sensitivity analysis
-# ========================================================
-
 def create_summary_table(evaluation_records):
 
     summary_records = []
-
     analysis_subsets = [
         (
             "all_evaluation_cases",
@@ -375,16 +301,12 @@ def create_summary_table(evaluation_records):
         ),
         (
             "unflagged_evaluation_cases",
-            evaluation_records[
-                ~evaluation_records["needs_extra_review"]
-            ]
+            evaluation_records[~evaluation_records["needs_extra_review"]]
         )
     ]
 
     for subset_name, subset_records in analysis_subsets:
-
         if subset_records.empty:
-
             continue
 
         dataset_subsets = [
@@ -400,22 +322,16 @@ def create_summary_table(evaluation_records):
             ),
             (
                 "QASPER",
-                subset_records[
-                    subset_records["dataset"] == "QASPER"
-                ]
+                subset_records[subset_records["dataset"] == "QASPER"]
             )
         ]
 
         for dataset_name, dataset_records in dataset_subsets:
 
             for system_name in SYSTEM_NAMES:
-
-                system_records = dataset_records[
-                    dataset_records["system"] == system_name
-                ]
+                system_records = dataset_records[dataset_records["system"] == system_name]
 
                 if system_records.empty:
-
                     continue
 
                 system_metrics = calculate_system_metrics(
@@ -439,12 +355,9 @@ def create_summary_table(evaluation_records):
     return pd.DataFrame(summary_records)
 
 
-# ========================================================
 # Compare reconstructed metrics with original results
-# ========================================================
 
 def verify_original_summary(summary_table, results_directory):
-
     original_summary = pd.read_csv(
         results_directory / "heldout_summary.csv"
     )
@@ -455,8 +368,7 @@ def verify_original_summary(summary_table, results_directory):
             == "all_evaluation_cases"
         )
         & (
-            summary_table["dataset"]
-            == "Overall"
+            summary_table["dataset"] == "Overall"
         )
     ]
 
@@ -476,23 +388,15 @@ def verify_original_summary(summary_table, results_directory):
 
     for system_name in SYSTEM_NAMES:
 
-        original_row = original_summary[
-            original_summary["system"] == system_name
-        ].iloc[0]
+        original_row = original_summary[original_summary["system"] == system_name].iloc[0]
 
-        reproduced_row = reproduced_summary[
-            reproduced_summary["system"] == system_name
-        ].iloc[0]
+        reproduced_row = reproduced_summary[reproduced_summary["system"] == system_name].iloc[0]
 
         for metric_name in comparison_columns:
 
-            original_value = float(
-                original_row[metric_name]
-            )
+            original_value = float(original_row[metric_name])
 
-            reproduced_value = float(
-                reproduced_row[metric_name]
-            )
+            reproduced_value = float(reproduced_row[metric_name])
 
             values_match = bool(
                 np.isclose(
@@ -517,27 +421,21 @@ def verify_original_summary(summary_table, results_directory):
     return pd.DataFrame(comparison_records)
 
 
-# ========================================================
 # Command-line entry point
-# ========================================================
 
 def main():
-
     parser = argparse.ArgumentParser(
-        description=(
-            "Recalculate EvidenceShift evaluation metrics."
-        )
+        description = ("Recalculate EvidenceShift evaluation metrics.")
     )
 
     parser.add_argument(
         "--results-dir",
-        type=Path,
-        default=ORIGINAL_RESULTS_DIRECTORY,
+        type = Path,
+        default = ORIGINAL_RESULTS_DIRECTORY,
         help="Directory containing saved evaluation predictions."
     )
 
     arguments = parser.parse_args()
-
     results_directory = (
         arguments.results_dir.resolve()
     )
@@ -559,9 +457,7 @@ def main():
         evaluation_records
     )
 
-    run_timestamp = datetime.now(
-        timezone.utc
-    ).strftime("%Y%m%d_%H%M%S_%f")
+    run_timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S_%f")
 
     output_directory = (
         ANALYSIS_OUTPUT_DIRECTORY
@@ -584,8 +480,6 @@ def main():
     )
 
     print("REPRODUCED EVALUATION")
-    print("=" * 60)
-
     print("Evaluation cases:", len(cases))
 
     print("System predictions:", len(evaluation_records))
@@ -619,8 +513,6 @@ def main():
     ]
 
     print("\nOVERALL EVALUATION METRICS")
-    print("=" * 60)
-
     print(
         overall_summary[
             display_columns
@@ -630,10 +522,7 @@ def main():
         )
     )
 
-    if (
-        results_directory / "heldout_summary.csv"
-    ).is_file():
-
+    if (results_directory / "heldout_summary.csv").is_file():
         comparison_table = verify_original_summary(
             summary_table,
             results_directory
@@ -653,92 +542,38 @@ def main():
         print("\nORIGINAL METRIC VERIFICATION")
         print("=" * 60)
 
-        print(
-            f"Matching metrics: "
-            f"{matched_metrics}/{total_metrics}"
-        )
+        print(f"Matching metrics: " f"{matched_metrics} / {total_metrics}")
 
-        mismatched_metrics = comparison_table[
-            ~comparison_table["matches"]
-        ]
+        mismatched_metrics = comparison_table[~comparison_table["matches"]]
 
         if not mismatched_metrics.empty:
-
-            print(
-                mismatched_metrics.to_string(
-                    index=False
-                )
-            )
-
-            raise RuntimeError(
-                "Original metric reproduction mismatch."
-            )
+            print(mismatched_metrics.to_string(index = False))
+            raise RuntimeError("Original metric reproduction mismatch.")
 
         print("Original metric verification: PASSED")
 
     print("\nAnalysis output directory:", output_directory)
-
     print("Original experimental results overwritten: NO")
-
     print("Models initialized: NO")
-
     print("GPU inference performed: NO")
 
 
 def calculate_action_metrics(results):
 
-    answerable_cases = results[
-        results["expected_action"] == "ANSWER"
-    ]
-
-    unanswerable_cases = results[
-        results["expected_action"] == "ABSTAIN"
-    ]
-
-    valid_answers = results[
-        (results["final_action"] == "ANSWER")
-        & results["valid_output"]
-    ]
-
-    valid_abstentions = results[
-        (results["final_action"] == "ABSTAIN")
-        & results["valid_output"]
-    ]
-
-    correct_answer_decisions = (
-        answerable_cases["action_correct"].sum()
-    )
-
-    correct_abstention_decisions = (
-        unanswerable_cases["action_correct"].sum()
-    )
-
-    inappropriate_answers = valid_answers[
-        valid_answers["expected_action"] == "ABSTAIN"
-    ]
-
-    answer_recall = (
-        correct_answer_decisions
-        / len(answerable_cases)
-    )
-
-    abstention_recall = (
-        correct_abstention_decisions
-        / len(unanswerable_cases)
-    )
-
-    balanced_action_accuracy = (
-        answer_recall + abstention_recall
-    ) / 2
-
+    answerable_cases = results[results["expected_action"] == "ANSWER"]
+    unanswerable_cases = results[results["expected_action"] == "ABSTAIN"]
+    valid_answers = results[(results["final_action"] == "ANSWER") & results["valid_output"]]
+    valid_abstentions = results[(results["final_action"] == "ABSTAIN") & results["valid_output"]]
+    correct_answer_decisions = (answerable_cases["action_correct"].sum())
+    correct_abstention_decisions = (unanswerable_cases["action_correct"].sum())
+    inappropriate_answers = valid_answers[valid_answers["expected_action"] == "ABSTAIN"]
+    answer_recall = (correct_answer_decisions / len(answerable_cases))
+    abstention_recall = (correct_abstention_decisions / len(unanswerable_cases))
+    balanced_action_accuracy = (answer_recall + abstention_recall) / 2
     answer_decision_precision = np.nan
 
     if len(valid_answers) > 0:
-
-        answer_decision_precision = (
-            correct_answer_decisions
-            / len(valid_answers)
-        )
+        answer_decision_precision = (correct_answer_decisions / len(valid_answers))
 
     return {
         "cases": len(results),
@@ -762,5 +597,4 @@ def calculate_action_metrics(results):
 
 
 if __name__ == "__main__":
-
     main()
