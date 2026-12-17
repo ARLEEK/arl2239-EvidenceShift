@@ -5,7 +5,6 @@ import unittest
 
 from copy import deepcopy
 from pathlib import Path
-
 from src import pipeline
 
 
@@ -36,7 +35,7 @@ class InputValidationTests(unittest.TestCase):
     def test_public_sample_compatibility(self):
         project_directory = Path(__file__).resolve().parents[1]
         sample_path = (project_directory / "demo" / "sample_inputs.json")
-
+        
         with open(sample_path, encoding="utf-8") as file:
             sample_cases = json.load(file)
 
@@ -56,7 +55,6 @@ class InputValidationTests(unittest.TestCase):
 
         del invalid_case["question"]
         with self.assertRaises(ValueError):
-
             pipeline.validate_case(invalid_case)
 
     def test_empty_question(self):
@@ -96,7 +94,6 @@ class InputValidationTests(unittest.TestCase):
             pipeline.validate_case(invalid_case)
 
     def test_empty_passage(self):
-
         invalid_case = deepcopy(self.reference_case)
         invalid_case["passages"][0]["text"] = ""
 
