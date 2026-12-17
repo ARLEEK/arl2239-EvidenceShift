@@ -2,7 +2,6 @@
 
 import json
 import unittest
-
 from src import initial_systems
 
 
